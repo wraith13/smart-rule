@@ -751,7 +751,8 @@ define("resource/config", [], {
                 "light": "#888888",
                 "dark": "#CCCCCC"
             }
-        }
+        },
+        "curvedTickRecursionMinExponent": -15
     },
     "view": {
         "defaultViewMode": "ruler",
@@ -8117,7 +8118,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                             }
                         }
                         switch (true) {
-                            case config_json_3.default.render.ruler.tickDensityThreshold_10 <= width || (maxValue < nextValue && -15 <= unitDigt):
+                            case config_json_3.default.render.ruler.tickDensityThreshold_10 <= width || (maxValue < nextValue && config_json_3.default.model.curvedTickRecursionMinExponent <= unitDigt):
                                 ticks.push(...(0, exports.designCurvedTicks10)(view, slide, lane, value, unitDigt - 1, tickWindow));
                                 break;
                             case config_json_3.default.render.ruler.tickDensityThreshold_5 <= width:
@@ -8759,7 +8760,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                     ticks.push(tick);
                 }
                 switch (true) {
-                    case config_json_3.default.render.ruler.tickDensityThreshold_10 <= width || (maxValue < nextValue && -15 <= unitDigt):
+                    case config_json_3.default.render.ruler.tickDensityThreshold_10 <= width || (maxValue < nextValue && config_json_3.default.model.curvedTickRecursionMinExponent <= unitDigt):
                         ticks.push(...(0, exports.designCurvedTicks10)(view, slide, lane, value, unitDigt - 1, tickWindow));
                         break;
                     case config_json_3.default.render.ruler.tickDensityThreshold_5 <= width:

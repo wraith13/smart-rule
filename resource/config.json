@@ -94,7 +94,8 @@
                 "light": "#888888",
                 "dark": "#CCCCCC"
             }
-        }
+        },
+        "curvedTickRecursionMinExponent": -15
     },
     "view": {
         "defaultViewMode": "ruler",

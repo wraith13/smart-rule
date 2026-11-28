@@ -1990,6 +1990,7 @@ declare module "script/json-eval-updater" {
                         dark: string;
                     };
                 };
+                curvedTickRecursionMinExponent: number;
             };
             view: {
                 defaultViewMode: string;
