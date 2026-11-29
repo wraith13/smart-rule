@@ -1456,10 +1456,10 @@ export const designAngleTicksRegular10 = (slide: Type.SlideUnit, view: Type.View
         // console.log(`designAngleTicksRegular10: value: ${value.value}, currentLinearPosition: ${currentLinearPosition}, nextLinearPosition: ${nextLinearPosition}, startPosition: ${startPosition}, endPosition: ${endPosition}, startLinearPosition: ${startLinearPosition}, endLinearPosition: ${endLinearPosition}, basePosition: ${basePosition}, quarter: ${quarter}, b: ${b}`);
         if (startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition))
         {
-            console.log("designAngleTicksRegular10: startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)");
+            // console.log("designAngleTicksRegular10: startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)");
             if (currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && ! isNaN(nextLinearPosition)))
             {
-                console.log("designAngleTicksRegular10: currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && ! isNaN(nextLinearPosition))");
+                // console.log("designAngleTicksRegular10: currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && ! isNaN(nextLinearPosition))");
                 const majorRate =
                     0 === base && 1 === b ? 3.5:
                     // 0 === base ? 3:
@@ -1681,7 +1681,7 @@ export const designAngleTicks30 = (slide: Type.SlideUnit, view: Type.View, lane:
         {
         case config.render.ruler.tickDensityThreshold_5 <= width:
             // console.log(`designAngleTicks30: position: ${position}, angle: ${angle}, width: ${width} => 10`);
-            console.log(`designAngleTicks30: label: ${angleTick.label ?? "$LABEL"} position: ${position}, angle: ${angle}, width: ${width} => 10`);
+            // console.log(`designAngleTicks30: label: ${angleTick.label ?? "$LABEL"} position: ${position}, angle: ${angle}, width: ${width} => 10`);
             const widthValueRatio = getWidthValueRatioFromAngleTicks
             (
                 view,
@@ -2979,7 +2979,10 @@ export const designPeriodicTicks = (slide: Type.SlideUnit, view: Type.View, lane
             const currentHighValue = Math.min(position +period, highValue);
             if (config.render.ruler.tickDensityThreshold_10 *(period / (Math.PI /2)) <= width *8)
             {
-                ticks.push(...designAngleTicks360(slide, view, lane, position, currentLowValue, currentHighValue));
+                if (config.view.minZoomLevel < view.viewScaleExponent)
+                {
+                    ticks.push(...designAngleTicks360(slide, view, lane, position, currentLowValue, currentHighValue));
+                }
                 ++i;
                 position = base + i* period;
             }

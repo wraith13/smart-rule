@@ -8220,9 +8220,9 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
             const nextLinearPosition = (0, exports.getLinearPositionAt)(slide, lane, nextValue);
             // console.log(`designAngleTicksRegular10: value: ${value.value}, currentLinearPosition: ${currentLinearPosition}, nextLinearPosition: ${nextLinearPosition}, startPosition: ${startPosition}, endPosition: ${endPosition}, startLinearPosition: ${startLinearPosition}, endLinearPosition: ${endLinearPosition}, basePosition: ${basePosition}, quarter: ${quarter}, b: ${b}`);
             if (startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)) {
-                console.log("designAngleTicksRegular10: startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)");
+                // console.log("designAngleTicksRegular10: startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)");
                 if (currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && !isNaN(nextLinearPosition))) {
-                    console.log("designAngleTicksRegular10: currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && ! isNaN(nextLinearPosition))");
+                    // console.log("designAngleTicksRegular10: currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && ! isNaN(nextLinearPosition))");
                     const majorRate = 0 === base && 1 === b ? 3.5 :
                         // 0 === base ? 3:
                         // 0 === b ? 1.2:
@@ -8378,7 +8378,6 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
     const getMajorRateFromAngle = (angle, angleUnit) => (0, exports.getMajorRateCore)(angle) / (0, exports.getMajorRateCore)(angleUnit);
     exports.getMajorRateFromAngle = getMajorRateFromAngle;
     const designAngleTicks30 = (slide, view, lane, base, startPosition, endPosition, angleBase) => {
-        var _a;
         const result = [];
         const angleUnit = 15;
         const unit = Math.PI / 12;
@@ -8404,7 +8403,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
             switch (true) {
                 case config_json_3.default.render.ruler.tickDensityThreshold_5 <= width:
                     // console.log(`designAngleTicks30: position: ${position}, angle: ${angle}, width: ${width} => 10`);
-                    console.log(`designAngleTicks30: label: ${(_a = angleTick.label) !== null && _a !== void 0 ? _a : "$LABEL"} position: ${position}, angle: ${angle}, width: ${width} => 10`);
+                    // console.log(`designAngleTicks30: label: ${angleTick.label ?? "$LABEL"} position: ${position}, angle: ${angle}, width: ${width} => 10`);
                     const widthValueRatio = (0, exports.getWidthValueRatioFromAngleTicks)(view, {
                         value: Type.getTickValue(angleTick),
                         position: (0, exports.getSlidePosition)(slide, position),
@@ -9457,7 +9456,9 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                 const currentLowValue = Math.max(position, lowValue);
                 const currentHighValue = Math.min(position + period, highValue);
                 if (config_json_3.default.render.ruler.tickDensityThreshold_10 * (period / (Math.PI / 2)) <= width * 8) {
-                    ticks.push(...(0, exports.designAngleTicks360)(slide, view, lane, position, currentLowValue, currentHighValue));
+                    if (config_json_3.default.view.minZoomLevel < view.viewScaleExponent) {
+                        ticks.push(...(0, exports.designAngleTicks360)(slide, view, lane, position, currentLowValue, currentHighValue));
+                    }
                     ++i;
                     position = base + i * period;
                 }
