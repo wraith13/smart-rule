@@ -180,6 +180,10 @@ __STYLE__ DUMMY { color: initial; }
                 <input type="checkbox" id="show-cursor-checkbox" checked />
                 <span data-lang-key="Show cursor"></span>
             </label>
+            <label>
+                <input type="checkbox" id="show-horizontal-rules-checkbox" checked />
+                <span data-lang-key="Show horizontal rules"></span>
+            </label>
             <h2><span data-lang-key="Help">Help</span><span data-lang-key="lang-colon-suffix"></span></h2>
             <ul>
                 <li><a href="__REPOSITORY_URL__" target="_blank" rel="noopener noreferrer"><span data-lang-key="GitHub repository"></span></a></li>

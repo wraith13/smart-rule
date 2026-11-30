@@ -61,6 +61,7 @@ define("resource/lang/en", [], {
     "Range symbol": "Range symbol",
     "Or symbol": "Or symbol",
     "Show cursor": "Show cursor",
+    "Show horizontal rules": "Show horizontal rules",
     "Complex Number": "Complex Number",
     "Unit": "Unit",
     "Help": "Help",
@@ -103,6 +104,7 @@ define("resource/lang/ja", [], {
     "Range symbol": "範囲記号",
     "Or symbol": "OR記号",
     "Show cursor": "カーソルを表示",
+    "Show horizontal rules": "横罫を表示",
     "Complex Number": "複素数",
     "Unit": "単位",
     "Help": "ヘルプ",
@@ -585,6 +587,7 @@ define("script/ui", ["require", "exports", "script/locale", "script/html", "scri
         SettingsPanel.rangeSymbolSelect = HTML.getElementById("select", "range-symbol-select");
         SettingsPanel.orSymbolSelect = HTML.getElementById("select", "or-symbol-select");
         SettingsPanel.showCursorCheckbox = HTML.getElementById("input", "show-cursor-checkbox");
+        SettingsPanel.showHorizontalRulesCheckbox = HTML.getElementById("input", "show-horizontal-rules-checkbox");
     })(SettingsPanel || (exports.SettingsPanel = SettingsPanel = {}));
     var ControlPanel;
     (function (ControlPanel) {

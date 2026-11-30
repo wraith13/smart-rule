@@ -27,6 +27,7 @@ declare module "script/locale" {
             "Range symbol": string;
             "Or symbol": string;
             "Show cursor": string;
+            "Show horizontal rules": string;
             "Complex Number": string;
             Unit: string;
             Help: string;
@@ -69,6 +70,7 @@ declare module "script/locale" {
             "Range symbol": string;
             "Or symbol": string;
             "Show cursor": string;
+            "Show horizontal rules": string;
             "Complex Number": string;
             Unit: string;
             Help: string;
@@ -282,6 +284,7 @@ declare module "script/ui" {
         const rangeSymbolSelect: HTMLSelectElement;
         const orSymbolSelect: HTMLSelectElement;
         const showCursorCheckbox: HTMLInputElement;
+        const showHorizontalRulesCheckbox: HTMLInputElement;
     }
     export namespace ControlPanel {
         const element: HTMLDivElement;
