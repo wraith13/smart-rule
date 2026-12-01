@@ -61,7 +61,7 @@ define("resource/lang/en", [], {
     "Range symbol": "Range symbol",
     "Or symbol": "Or symbol",
     "Show cursor": "Show cursor",
-    "Show horizontal rules": "Show horizontal rules",
+    "Horizontal rules": "Horizontal rules",
     "Complex Number": "Complex Number",
     "Unit": "Unit",
     "Help": "Help",
@@ -75,6 +75,7 @@ define("resource/lang/en", [], {
     "NNN days": "NNN days",
     "NNN years": "NNN years",
     "NNN PPP years": "NNN PPP years",
+    "Hide": "Hide",
     "GitHub repository": "GitHub repository"
 });
 define("resource/lang/ja", [], {
@@ -104,7 +105,7 @@ define("resource/lang/ja", [], {
     "Range symbol": "範囲記号",
     "Or symbol": "OR記号",
     "Show cursor": "カーソルを表示",
-    "Show horizontal rules": "横罫を表示",
+    "Horizontal rules": "横罫",
     "Complex Number": "複素数",
     "Unit": "単位",
     "Help": "ヘルプ",
@@ -118,6 +119,7 @@ define("resource/lang/ja", [], {
     "NNN days": "NNN 日間",
     "NNN years": "NNN 年間",
     "NNN PPP years": "NNN PPP年間",
+    "Hide": "非表示",
     "GitHub repository": "GitHub リポジトリ"
 });
 define("script/locale", ["require", "exports", "resource/lang/en", "resource/lang/ja"], function (require, exports, en_json_1, ja_json_1) {
@@ -587,7 +589,7 @@ define("script/ui", ["require", "exports", "script/locale", "script/html", "scri
         SettingsPanel.rangeSymbolSelect = HTML.getElementById("select", "range-symbol-select");
         SettingsPanel.orSymbolSelect = HTML.getElementById("select", "or-symbol-select");
         SettingsPanel.showCursorCheckbox = HTML.getElementById("input", "show-cursor-checkbox");
-        SettingsPanel.showHorizontalRulesCheckbox = HTML.getElementById("input", "show-horizontal-rules-checkbox");
+        SettingsPanel.horizontalRulesSelect = HTML.getElementById("select", "horizontal-rules-select");
     })(SettingsPanel || (exports.SettingsPanel = SettingsPanel = {}));
     var ControlPanel;
     (function (ControlPanel) {

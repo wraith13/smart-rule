@@ -25,7 +25,7 @@
     "Range symbol": "Range symbol",
     "Or symbol": "Or symbol",
     "Show cursor": "Show cursor",
-    "Show horizontal rules": "Show horizontal rules",
+    "Horizontal rules": "Horizontal rules",
     "Complex Number": "Complex Number",
     "Unit": "Unit",
     "Help": "Help",
@@ -39,5 +39,6 @@
     "NNN days": "NNN days",
     "NNN years": "NNN years",
     "NNN PPP years": "NNN PPP years",
+    "Hide": "Hide",
     "GitHub repository": "GitHub repository"
 }

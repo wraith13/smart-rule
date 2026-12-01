@@ -25,7 +25,7 @@
     "Range symbol": "範囲記号",
     "Or symbol": "OR記号",
     "Show cursor": "カーソルを表示",
-    "Show horizontal rules": "横罫を表示",
+    "Horizontal rules": "横罫",
     "Complex Number": "複素数",
     "Unit": "単位",
     "Help": "ヘルプ",
@@ -39,5 +39,6 @@
     "NNN days": "NNN 日間",
     "NNN years": "NNN 年間",
     "NNN PPP years": "NNN PPP年間",
+    "Hide": "非表示",
     "GitHub repository": "GitHub リポジトリ"
 }

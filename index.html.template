@@ -181,8 +181,10 @@ __STYLE__ DUMMY { color: initial; }
                 <span data-lang-key="Show cursor"></span>
             </label>
             <label>
-                <input type="checkbox" id="show-horizontal-rules-checkbox" checked />
-                <span data-lang-key="Show horizontal rules"></span>
+                <span data-lang-key="Horizontal rules"></span>
+                <select id="horizontal-rules-select">
+                    <option value="-1" selected><span data-lang-key="Hide"></span></option>
+                </select>
             </label>
             <h2><span data-lang-key="Help">Help</span><span data-lang-key="lang-colon-suffix"></span></h2>
             <ul>

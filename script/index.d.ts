@@ -27,7 +27,7 @@ declare module "script/locale" {
             "Range symbol": string;
             "Or symbol": string;
             "Show cursor": string;
-            "Show horizontal rules": string;
+            "Horizontal rules": string;
             "Complex Number": string;
             Unit: string;
             Help: string;
@@ -41,6 +41,7 @@ declare module "script/locale" {
             "NNN days": string;
             "NNN years": string;
             "NNN PPP years": string;
+            Hide: string;
             "GitHub repository": string;
         };
         ja: {
@@ -70,7 +71,7 @@ declare module "script/locale" {
             "Range symbol": string;
             "Or symbol": string;
             "Show cursor": string;
-            "Show horizontal rules": string;
+            "Horizontal rules": string;
             "Complex Number": string;
             Unit: string;
             Help: string;
@@ -84,6 +85,7 @@ declare module "script/locale" {
             "NNN days": string;
             "NNN years": string;
             "NNN PPP years": string;
+            Hide: string;
             "GitHub repository": string;
         };
     };
@@ -284,7 +286,7 @@ declare module "script/ui" {
         const rangeSymbolSelect: HTMLSelectElement;
         const orSymbolSelect: HTMLSelectElement;
         const showCursorCheckbox: HTMLInputElement;
-        const showHorizontalRulesCheckbox: HTMLInputElement;
+        const horizontalRulesSelect: HTMLSelectElement;
     }
     export namespace ControlPanel {
         const element: HTMLDivElement;
