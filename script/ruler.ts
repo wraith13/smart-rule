@@ -120,12 +120,16 @@ export const renderer = (model: Type.Model, view: Type.View, dirty: Set<string>,
             //     break;
             case "LAYERS":
                 makeSureAreaLayer();
+                makeSureHorizontalRulesLayer();
                 makeSureCursorLayer();
                 makeSureTickLayer();
                 makeSureLabelLayer();
                 break;
             case Render.RenderItemId.Popup:
                 drawPopup(view);
+                break;
+            case "HORIZONTAL_RULES":
+                drawHorizontalRulesLayer();
                 break;
             case "CURSOR_LANE":
                 if (isShowCursor())
@@ -211,6 +215,9 @@ export const makeSureAreaLayer = () => SVG.makeSure
         class: "area-layer",
     }
 );
+export const horizontalRulesLayerSource = { tag: "g", class: "horizontal-rules-layer", } as const;
+export const getHorizontalRulesLayer = () => SVG.get(UI.rulerSvg, horizontalRulesLayerSource);
+export const makeSureHorizontalRulesLayer = () => SVG.makeSure(UI.rulerSvg, horizontalRulesLayerSource);
 export const cursorLayerSource = { tag: "g", class: "cursor-line-layer", } as const;
 export const getCursorLayer = () => SVG.get(UI.rulerSvg, cursorLayerSource);
 export const makeSureCursorLayer = () => SVG.makeSure(UI.rulerSvg, cursorLayerSource);
@@ -569,6 +576,18 @@ export const drawLane = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane
     const content = Model.designTicks(slide, view, lane, Model.makePositionTickWindowFromWindow());
     drawAreas(view, areaGroup, tickGroup, slide, lane, content.areas);
     drawTicks(view, tickGroup, slide, lane, { ticks: calculateMinimumFractionDigits(content.ticks), areas: content.areas, });
+};
+export const getHorizontalRulesLaneIndex = (): number =>
+    parseInt(UI.SettingsPanel.horizontalRulesSelect.value);
+export const drawHorizontalRulesLayer = (): void =>
+{
+    const layer = makeSureHorizontalRulesLayer();
+    layer.innerHTML = "";
+    const laneIndex = getHorizontalRulesLaneIndex();
+    if (0 <= laneIndex && laneIndex < Model.getAllLaneCount())
+    {
+        const lane = Model.getLane(laneIndex);
+    }
 };
 export const drawCursorLaneArea = (view: Type.View, group: SVGGElement, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.Area[]): void =>
 {

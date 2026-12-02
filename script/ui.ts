@@ -189,4 +189,3 @@ export const initialize = () =>
     }
     setAriaHidden(ControlPanel.fullscreenButton, ! ControlPanel.fullscreenEnabled);
 };
-
