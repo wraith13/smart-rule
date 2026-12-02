@@ -18,6 +18,7 @@ export const addSlide = (laneSeed: Type.LaneBase) =>
     slide.lanes.push(Model.makeLane(laneSeed));
     Model.data.slides.push(slide);
     Render.markDirty();
+    updateHorizontalRules();
 };
 export const addLane = (laneSeed: Type.LaneBase) =>
 {
@@ -25,6 +26,7 @@ export const addLane = (laneSeed: Type.LaneBase) =>
     const lane = Model.makeLane(laneSeed);
     slide.lanes.push(lane);
     Render.markDirty();
+    updateHorizontalRules();
 };
 export const addCursor = () =>
 {
@@ -263,6 +265,7 @@ export const loadFromUrl = () =>
     {
         UI.ToastPanel.show({ message: Locale.map("Failed to load from URL."), style: "error" });
     }
+    updateHorizontalRules();
 };
 export const updateLanguage = () =>
 {
@@ -275,8 +278,36 @@ export const updateTheme = () =>
     Theme.update();
     Render.markDirty();
 };
+export const updateHorizontalRules = () =>
+{
+    const horizontalRulesSelect = UI.SettingsPanel.horizontalRulesSelect;
+    const oldValue = horizontalRulesSelect.value;
+    horizontalRulesSelect.innerHTML = "";
+    const options =
+    [
+        { value: "-1", text: Locale.map("Hide"), },
+    ];
+    const laneCount = Model.getAllLaneCount();
+    for(let i = 0; i < laneCount; ++i)
+    {
+        options.push({ value: i.toString(), text: Model.makeLaneName(Model.getLane(i)), });
+    }
+    const value = options.some(option => option.value === oldValue) ? oldValue : "-1";
+    for(const option of options)
+    {
+        const optionElement = document.createElement("option");
+        optionElement.value = option.value;
+        optionElement.textContent = option.text;
+        if (option.value === value)
+        {
+            optionElement.selected = true;
+        }
+        horizontalRulesSelect.appendChild(optionElement);
+    }
+};
 export const initialize = () =>
 {
     updateLanguage();
     updateTheme();
+    updateHorizontalRules();
 };

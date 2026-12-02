@@ -3581,6 +3581,8 @@ const getLaneName = (laneSeed: Type.LaneBase): Type.MultiLanguageText | null =>
     }
     return null;
 };
+export const makeLaneName = (lane: Type.Lane) =>
+    Locale.resolve(lane.name) ?? `Lane ${getLaneIndex(lane)}`;
 export const makeLane = (laneSeed: Type.LaneBase): Type.Lane =>
 ({
     type: laneSeed.type,

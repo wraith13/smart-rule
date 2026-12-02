@@ -447,7 +447,7 @@ export const drawLane = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane
             y: 26,
             fill: Theme.resolve(config.render.ruler.foregroundColor),
             "font-size": config.render.font.size.large,
-            textContent: Locale.resolve(lane.name) ?? `Lane ${laneIndex}`,
+            textContent: Model.makeLaneName(lane),
         }
     );
     const unitLabelGroup = SVG.makeSure

@@ -1733,6 +1733,7 @@ declare module "script/model" {
     export const addLane: (lane: Type.Lane) => void;
     export const addDigitLane: (slide: Type.SlideUnit, digitTableKey: DigitTableKey) => void;
     export const addConstantLane: (slide: Type.SlideUnit, constantTableKey: ConstantTableKey) => void;
+    export const makeLaneName: (lane: Type.Lane) => string;
     export const makeLane: (laneSeed: Type.LaneBase) => Type.Lane;
     export const removeLane: (index: number) => void;
     export const makeSure: () => void;
@@ -2196,6 +2197,7 @@ declare module "script/command" {
     export const loadFromUrl: () => void;
     export const updateLanguage: () => void;
     export const updateTheme: () => void;
+    export const updateHorizontalRules: () => void;
     export const initialize: () => void;
 }
 declare module "script/grid" {
