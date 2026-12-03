@@ -45,6 +45,7 @@ export const renderer = (model: Type.Model, view: Type.View, dirty: Set<string>,
             }
             // dirty.add("CURSOR_GARBAGE_COLLECTOR");
             dirty.add(Render.RenderItemId.Size);
+            // dirty.add("HORIZONTAL_RULES"); Render.RenderItemId.Size 内でセットされる。
             // dirty.add("CURSOR_LANE"); Render.RenderItemId.Size 内でセットされる。
             // dirty.add("CURSOR_LINE"); "CURSOR_LANE" 内でセットされる。
             // dirty.add("CURSOR_HANDLE"); "CURSOR_LANE" 内でセットされる。
@@ -1834,6 +1835,7 @@ export const resize = () =>
     );
     UI.cursorLaneSvg.style.left = `${width}px`;
     Render.markDirty("BACKGROUND");
+    Render.markDirty("HORIZONTAL_RULES");
     Render.markDirty("CURSOR_LANE");
 };
 export const getCursorLaneBezelWidth = (): number =>
