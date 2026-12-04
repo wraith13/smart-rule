@@ -130,7 +130,7 @@ export const renderer = (model: Type.Model, view: Type.View, dirty: Set<string>,
                 drawPopup(view);
                 break;
             case "HORIZONTAL_RULES":
-                drawHorizontalRulesLayer();
+                drawHorizontalRulesLayer(view);
                 break;
             case "CURSOR_LANE":
                 if (isShowCursor())
@@ -216,7 +216,7 @@ export const makeSureAreaLayer = () => SVG.makeSure
         class: "area-layer",
     }
 );
-export const horizontalRulesLayerSource = { tag: "g", class: "horizontal-rules-layer", } as const;
+export const horizontalRulesLayerSource = { tag: "g", class: "horizontal-rules-layer", style: "opacity: 0.2" } as const;
 export const getHorizontalRulesLayer = () => SVG.get(UI.rulerSvg, horizontalRulesLayerSource);
 export const makeSureHorizontalRulesLayer = () => SVG.makeSure(UI.rulerSvg, horizontalRulesLayerSource);
 export const cursorLayerSource = { tag: "g", class: "cursor-line-layer", } as const;
@@ -580,14 +580,53 @@ export const drawLane = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane
 };
 export const getHorizontalRulesLaneIndex = (): number =>
     parseInt(UI.SettingsPanel.horizontalRulesSelect.value);
-export const drawHorizontalRulesLayer = (): void =>
+export const drawHorizontalRulesLayer = (view: Type.View): void =>
 {
     const layer = makeSureHorizontalRulesLayer();
     layer.innerHTML = "";
     const laneIndex = getHorizontalRulesLaneIndex();
     if (0 <= laneIndex && laneIndex < Model.getAllLaneCount())
     {
-        const lane = Model.getLane(laneIndex);
+        const { slide, lane } = Model.getSlideAndLane(laneIndex);
+        const isPrimaryLane = Model.isPrimaryLane(lane);
+        const content = Model.designTicks(slide, view, lane, Model.makePositionTickWindowFromWindow());
+        for(const tick of content.ticks)
+        {
+            if (isShowLabel(tick))
+            {
+                const value = Type.getTickValue(tick);
+                const position = Model.getPositionAt(slide, lane, tick.value, view);
+                if (0 <= position && position <= layer.ownerSVGElement!.viewBox.baseVal.height && "none" !== tick.type)
+                {
+                    const valueString = Calculation.complexNumberToString(value);
+                    const isPrimaryTick = isPrimaryLane && 1 === value;
+                    const tickTrait = config.render.ruler.tick[tick.type];
+                    const color = Theme.resolve
+                    (
+                        tick.color ??
+                        (isPrimaryTick ? config.render.ruler.primaryTickColor: tickTrait.color)
+                    );
+                    layer.appendChild
+                    (
+                        SVG.make
+                        ({
+                            tag: "line",
+                            class: `tick tick-${tick.type}`,
+                            x1: 0,
+                            y1: position,
+                            x2: layer.ownerSVGElement!.viewBox.baseVal.width,
+                            y2: position,
+                            // stroke: tickTrait.color,
+                            stroke: color,
+                            "stroke-width": tickTrait.width,
+                            "data-tick-value": valueString,
+                            ...(tick.unit ? { "data-tick-unit": tick.unit } : {}),
+                            ...(tick.label ? { "data-tick-label": Locale.resolve(tick.label) } : {}),
+                        })
+                    );
+                }
+            }
+        }
     }
 };
 export const drawCursorLaneArea = (view: Type.View, group: SVGGElement, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.Area[]): void =>

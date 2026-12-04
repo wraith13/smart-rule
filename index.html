@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Wed Dec 02 2026 00:15:12 GMT+0900 (日本標準時)
+    build at: Thu Dec 03 2026 21:15:42 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -711,8 +711,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Wed Dec 02 2026 00:15:12 GMT+0900 (日本標準時)",
-    tick: 1796138112143
+    at: "Thu Dec 03 2026 21:15:42 GMT+0900 (日本標準時)",
+    tick: 1796300142871
 };
 const evilCommonjsConfig = {
     "log": {
@@ -11354,7 +11354,7 @@ define("script/document", ["require", "exports", "script/element"], function (re
 define("script/ruler", ["require", "exports", "script/locale", "script/type", "script/calculation", "script/model", "script/ui", "script/theme", "script/render", "script/document", "script/svg", "script/comparer", "resource/config"], function (require, exports, Locale, Type, Calculation, Model, UI, Theme, Render, DOCUMENT, SVG, Comparer, config_json_6) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.initialize = exports.getRulerWidth = exports.getCursorLaneWidth = exports.getCursorLaneLength = exports.getCursorLaneBezelWidth = exports.resize = exports.drawLaneUnitPopup = exports.drawLanePropertyPopup = exports.drawPopup = exports.drawCursorHandle = exports.drawCursorLine = exports.getCursorColor = exports.slideCursor = exports.snapHorizontalPosition = exports.snapVerticalPosition = exports.getAreaPositions = exports.nextPosition = exports.snapPosition = exports.regulateReferencePositions = exports.getReferenceLaneIndexFromEvent = exports.garbageCollectCursors = exports.garbageCollectLanes = exports.drawTicks = exports.calculateMinimumFractionDigits = exports.isShowLabel = exports.getFractionDigitsFromUnit = exports.makeShortNumberLabel = exports.makeNumberLabel = exports.makeNumberLabelPart = exports.drawAreas = exports.getAreaFill = exports.drawCursorLane = exports.drawCursorLaneTicks = exports.drawCursorLaneArea = exports.drawLane = exports.drawLeveledText = exports.getLeftOfCursorLane = exports.getLeftOfLane = exports.makeSureSlide = exports.makeStops = exports.makeVerticalGradient = exports.makeLinerGradient = exports.drawGradientDefines = exports.getLaneIndexFromPosition = exports.makeSureLabelLayer = exports.makeSureTickLayer = exports.makeSureCursorLayer = exports.getCursorLayer = exports.cursorLayerSource = exports.makeSureAreaLayer = exports.renderer = exports.isShowCursor = exports.setLaneWidth = exports.cursorLaneWidth = exports.toggleFoldCursorLane = exports.isFoldedCursorLane = exports.LaneWidths = exports.scale = void 0;
+    exports.initialize = exports.getRulerWidth = exports.getCursorLaneWidth = exports.getCursorLaneLength = exports.getCursorLaneBezelWidth = exports.resize = exports.drawLaneUnitPopup = exports.drawLanePropertyPopup = exports.drawPopup = exports.drawCursorHandle = exports.drawCursorLine = exports.getCursorColor = exports.slideCursor = exports.snapHorizontalPosition = exports.snapVerticalPosition = exports.getAreaPositions = exports.nextPosition = exports.snapPosition = exports.regulateReferencePositions = exports.getReferenceLaneIndexFromEvent = exports.garbageCollectCursors = exports.garbageCollectLanes = exports.drawTicks = exports.calculateMinimumFractionDigits = exports.isShowLabel = exports.getFractionDigitsFromUnit = exports.makeShortNumberLabel = exports.makeNumberLabel = exports.makeNumberLabelPart = exports.drawAreas = exports.getAreaFill = exports.drawCursorLane = exports.drawCursorLaneTicks = exports.drawCursorLaneArea = exports.drawHorizontalRulesLayer = exports.getHorizontalRulesLaneIndex = exports.drawLane = exports.drawLeveledText = exports.getLeftOfCursorLane = exports.getLeftOfLane = exports.makeSureSlide = exports.makeStops = exports.makeVerticalGradient = exports.makeLinerGradient = exports.drawGradientDefines = exports.getLaneIndexFromPosition = exports.makeSureLabelLayer = exports.makeSureTickLayer = exports.makeSureCursorLayer = exports.getCursorLayer = exports.cursorLayerSource = exports.makeSureHorizontalRulesLayer = exports.getHorizontalRulesLayer = exports.horizontalRulesLayerSource = exports.makeSureAreaLayer = exports.renderer = exports.isShowCursor = exports.setLaneWidth = exports.cursorLaneWidth = exports.toggleFoldCursorLane = exports.isFoldedCursorLane = exports.LaneWidths = exports.scale = void 0;
     Locale = __importStar(Locale);
     Type = __importStar(Type);
     Calculation = __importStar(Calculation);
@@ -11397,6 +11397,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 }
                 // dirty.add("CURSOR_GARBAGE_COLLECTOR");
                 dirty.add(Render.RenderItemId.Size);
+                // dirty.add("HORIZONTAL_RULES"); Render.RenderItemId.Size 内でセットされる。
                 // dirty.add("CURSOR_LANE"); Render.RenderItemId.Size 内でセットされる。
                 // dirty.add("CURSOR_LINE"); "CURSOR_LANE" 内でセットされる。
                 // dirty.add("CURSOR_HANDLE"); "CURSOR_LANE" 内でセットされる。
@@ -11451,12 +11452,16 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                     //     break;
                     case "LAYERS":
                         (0, exports.makeSureAreaLayer)();
+                        (0, exports.makeSureHorizontalRulesLayer)();
                         (0, exports.makeSureCursorLayer)();
                         (0, exports.makeSureTickLayer)();
                         (0, exports.makeSureLabelLayer)();
                         break;
                     case Render.RenderItemId.Popup:
                         (0, exports.drawPopup)(view);
+                        break;
+                    case "HORIZONTAL_RULES":
+                        (0, exports.drawHorizontalRulesLayer)(view);
                         break;
                     case "CURSOR_LANE":
                         if ((0, exports.isShowCursor)()) {
@@ -11522,6 +11527,11 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         class: "area-layer",
     });
     exports.makeSureAreaLayer = makeSureAreaLayer;
+    exports.horizontalRulesLayerSource = { tag: "g", class: "horizontal-rules-layer", style: "opacity: 0.2" };
+    const getHorizontalRulesLayer = () => SVG.get(UI.rulerSvg, exports.horizontalRulesLayerSource);
+    exports.getHorizontalRulesLayer = getHorizontalRulesLayer;
+    const makeSureHorizontalRulesLayer = () => SVG.makeSure(UI.rulerSvg, exports.horizontalRulesLayerSource);
+    exports.makeSureHorizontalRulesLayer = makeSureHorizontalRulesLayer;
     exports.cursorLayerSource = { tag: "g", class: "cursor-line-layer", };
     const getCursorLayer = () => SVG.get(UI.rulerSvg, exports.cursorLayerSource);
     exports.getCursorLayer = getCursorLayer;
@@ -11796,6 +11806,35 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         (0, exports.drawTicks)(view, tickGroup, slide, lane, { ticks: (0, exports.calculateMinimumFractionDigits)(content.ticks), areas: content.areas, });
     };
     exports.drawLane = drawLane;
+    const getHorizontalRulesLaneIndex = () => parseInt(UI.SettingsPanel.horizontalRulesSelect.value);
+    exports.getHorizontalRulesLaneIndex = getHorizontalRulesLaneIndex;
+    const drawHorizontalRulesLayer = (view) => {
+        var _a;
+        const layer = (0, exports.makeSureHorizontalRulesLayer)();
+        layer.innerHTML = "";
+        const laneIndex = (0, exports.getHorizontalRulesLaneIndex)();
+        if (0 <= laneIndex && laneIndex < Model.getAllLaneCount()) {
+            const { slide, lane } = Model.getSlideAndLane(laneIndex);
+            const isPrimaryLane = Model.isPrimaryLane(lane);
+            const content = Model.designTicks(slide, view, lane, Model.makePositionTickWindowFromWindow());
+            for (const tick of content.ticks) {
+                if ((0, exports.isShowLabel)(tick)) {
+                    const value = Type.getTickValue(tick);
+                    const position = Model.getPositionAt(slide, lane, tick.value, view);
+                    if (0 <= position && position <= layer.ownerSVGElement.viewBox.baseVal.height && "none" !== tick.type) {
+                        const valueString = Calculation.complexNumberToString(value);
+                        const isPrimaryTick = isPrimaryLane && 1 === value;
+                        const tickTrait = config_json_6.default.render.ruler.tick[tick.type];
+                        const color = Theme.resolve((_a = tick.color) !== null && _a !== void 0 ? _a : (isPrimaryTick ? config_json_6.default.render.ruler.primaryTickColor : tickTrait.color));
+                        layer.appendChild(SVG.make(Object.assign(Object.assign({ tag: "line", class: `tick tick-${tick.type}`, x1: 0, y1: position, x2: layer.ownerSVGElement.viewBox.baseVal.width, y2: position, 
+                            // stroke: tickTrait.color,
+                            stroke: color, "stroke-width": tickTrait.width, "data-tick-value": valueString }, (tick.unit ? { "data-tick-unit": tick.unit } : {})), (tick.label ? { "data-tick-label": Locale.resolve(tick.label) } : {}))));
+                    }
+                }
+            }
+        }
+    };
+    exports.drawHorizontalRulesLayer = drawHorizontalRulesLayer;
     const drawCursorLaneArea = (view, group, slide, lane, areas) => {
         const left = 0; //getLeftOfCursorLane(0);
         const width = exports.cursorLaneWidth * Model.data.cursor.length;
@@ -12723,6 +12762,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         });
         UI.cursorLaneSvg.style.left = `${width}px`;
         Render.markDirty("BACKGROUND");
+        Render.markDirty("HORIZONTAL_RULES");
         Render.markDirty("CURSOR_LANE");
     };
     exports.resize = resize;
@@ -13603,6 +13643,7 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
         UI.SettingsPanel.rangeSymbolSelect.addEventListener("change", () => Render.markDirty());
         UI.SettingsPanel.orSymbolSelect.addEventListener("change", () => Render.markDirty());
         UI.SettingsPanel.showCursorCheckbox.addEventListener("change", () => Render.markDirty("CURSOR_GARBAGE_COLLECTOR", Render.RenderItemId.AllItems));
+        UI.SettingsPanel.horizontalRulesSelect.addEventListener("change", () => Render.markDirty("HORIZONTAL_RULES"));
         Command.updateViewModeRoundBar();
         Command.updateViewScaleRoundBar();
         Command.updateViewLockRoundBar();

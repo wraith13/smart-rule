@@ -1802,6 +1802,13 @@ declare module "script/ruler" {
     export const isShowCursor: () => boolean;
     export const renderer: (model: Type.Model, view: Type.View, dirty: Set<string>, timeLimit?: number, options?: Type.RenderingOptions) => void;
     export const makeSureAreaLayer: () => SVGGElement;
+    export const horizontalRulesLayerSource: {
+        readonly tag: "g";
+        readonly class: "horizontal-rules-layer";
+        readonly style: "opacity: 0.2";
+    };
+    export const getHorizontalRulesLayer: () => SVGGElement | null;
+    export const makeSureHorizontalRulesLayer: () => SVGGElement;
     export const cursorLayerSource: {
         readonly tag: "g";
         readonly class: "cursor-line-layer";
@@ -1843,6 +1850,8 @@ declare module "script/ruler" {
         currentDy: number;
     };
     export const drawLane: (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane) => void;
+    export const getHorizontalRulesLaneIndex: () => number;
+    export const drawHorizontalRulesLayer: (view: Type.View) => void;
     export const drawCursorLaneArea: (view: Type.View, group: SVGGElement, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.Area[]) => void;
     export const drawCursorLaneTicks: (view: Type.View, group: SVGGElement, slide: Type.SlideUnit, lane: Type.Lane, content: Type.LaneContent) => void;
     export const drawCursorLane: (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane) => void;

@@ -568,6 +568,7 @@ export const initialize = () =>
     UI.SettingsPanel.rangeSymbolSelect.addEventListener("change", () => Render.markDirty());
     UI.SettingsPanel.orSymbolSelect.addEventListener("change", () => Render.markDirty());
     UI.SettingsPanel.showCursorCheckbox.addEventListener("change", () => Render.markDirty("CURSOR_GARBAGE_COLLECTOR", Render.RenderItemId.AllItems));
+    UI.SettingsPanel.horizontalRulesSelect.addEventListener("change", () => Render.markDirty("HORIZONTAL_RULES"));
     Command.updateViewModeRoundBar();
     Command.updateViewScaleRoundBar();
     Command.updateViewLockRoundBar();
