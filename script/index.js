@@ -11879,6 +11879,7 @@ define("script/command", ["require", "exports", "script/locale", "script/url", "
         const { slide } = Model.getLastSlideAndLastLane();
         Model.addDigitLane(slide, digitTable);
         Render.markDirty();
+        (0, exports.updateHorizontalRules)();
     };
     exports.addDigitLane = addDigitLane;
     const addSiDigitLane = () => (0, exports.addDigitLane)("si");
@@ -11891,6 +11892,7 @@ define("script/command", ["require", "exports", "script/locale", "script/url", "
         const { slide } = Model.getLastSlideAndLastLane();
         Model.addConstantLane(slide, constantTableKey);
         Render.markDirty();
+        (0, exports.updateHorizontalRules)();
     };
     exports.addConstantLane = addConstantLane;
     const addSizeLane = () => (0, exports.addConstantLane)("size");

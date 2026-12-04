@@ -43,6 +43,7 @@ export const addDigitLane = (digitTable: Model.DigitTableKey) =>
     const { slide } = Model.getLastSlideAndLastLane();
     Model.addDigitLane(slide, digitTable);
     Render.markDirty();
+    updateHorizontalRules();
 };
 export const addSiDigitLane = () => addDigitLane("si");
 export const addEnDigitLane = () => addDigitLane("en");
@@ -52,6 +53,7 @@ export const addConstantLane = (constantTableKey: Model.ConstantTableKey) =>
     const { slide } = Model.getLastSlideAndLastLane();
     Model.addConstantLane(slide, constantTableKey);
     Render.markDirty();
+    updateHorizontalRules();
 };
 export const addSizeLane = () => addConstantLane("size");
 export const addAreaLane = () => addConstantLane("area");
