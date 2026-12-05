@@ -8223,7 +8223,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
             const nextValue = { value: Calculation.roundE(base + (unit * (b + 1)), unitDigt - 3), basePosition, quarter, };
             const currentLinearPosition = (0, exports.getLinearPositionAt)(slide, lane, value);
             const nextLinearPosition = (0, exports.getLinearPositionAt)(slide, lane, nextValue);
-            // console.log(`designAngleTicksRegular10: value: ${value.value}, currentLinearPosition: ${currentLinearPosition}, nextLinearPosition: ${nextLinearPosition}, startPosition: ${startPosition}, endPosition: ${endPosition}, startLinearPosition: ${startLinearPosition}, endLinearPosition: ${endLinearPosition}, basePosition: ${basePosition}, quarter: ${quarter}, b: ${b}`);
+            // console.log(`designAngleTicksRegular10: value: ${value.value}, nextValue: ${nextValue.value}, currentLinearPosition: ${currentLinearPosition}, nextLinearPosition: ${nextLinearPosition}, startPosition: ${startPosition}, endPosition: ${endPosition}, startLinearPosition: ${startLinearPosition}, endLinearPosition: ${endLinearPosition}, basePosition: ${basePosition}, quarter: ${quarter}, b: ${b}`);
             if (startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)) {
                 // console.log("designAngleTicksRegular10: startLinearPosition < nextLinearPosition || isNaN(nextLinearPosition)");
                 if (currentLinearPosition <= endLinearPosition || (isNaN(currentLinearPosition) && !isNaN(nextLinearPosition))) {
@@ -8273,7 +8273,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         return result.filter(isTargetSpan);
     };
     exports.designAngleTicksRegular10 = designAngleTicksRegular10;
-    const designAngleTicksInverted10 = (slide, view, lane, basePosition, startPosition, endPosition, quarter, sign, base, unitDigt, widthValueRatio) => {
+    const designAngleTicksInverted10 = (slide, view, lane, periodicBase, startPosition, endPosition, quarter, sign, base, unitDigt, widthValueRatio) => {
         // console.log(`🚀 designAngleTicksInverted10: basePosition: ${basePosition}, startPosition: ${startPosition}, endPosition: ${endPosition}, quarter: ${quarter}, sign: ${sign}, base: ${base}, unitDigt: ${unitDigt}, widthValueRatio: ${widthValueRatio}`);
         const result = [];
         const period = Math.PI / 12;
@@ -8285,8 +8285,8 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         const endPrimaryTickPosition = (0, exports.linearPositionToLogPosition)(Math.floor(endLinearPosition / period) * period, view);
         const unit = sign * Math.pow(10, unitDigt);
         for (let b = 0; b <= 9; ++b) {
-            const value = { value: Calculation.roundE(base + (unit * b), unitDigt - 3), basePosition, quarter, };
-            const nextValue = { value: Calculation.roundE(base + (unit * (b + 1)), unitDigt - 3), basePosition, quarter, };
+            const value = { value: Calculation.roundE(base + (unit * b), unitDigt - 3), basePosition: periodicBase, quarter, };
+            const nextValue = { value: Calculation.roundE(base + (unit * (b + 1)), unitDigt - 3), basePosition: periodicBase, quarter, };
             const currentLinearPosition = (0, exports.getLinearPositionAt)(slide, lane, value);
             const nextLinearPosition = (0, exports.getLinearPositionAt)(slide, lane, nextValue);
             // console.log(`designAngleTicksInverted10: value: ${value.value}, currentLinearPosition: ${currentLinearPosition}, nextLinearPosition: ${nextLinearPosition}, startPosition: ${startPosition}, endPosition: ${endPosition}, startLinearPosition: ${startLinearPosition}, endLinearPosition: ${endLinearPosition}, basePosition: ${basePosition}, quarter: ${quarter}, b: ${b}`);
@@ -8314,12 +8314,12 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                     switch (true) {
                         case config_json_3.default.render.ruler.tickDensityThreshold_10 <= width:
                             // console.log(`🚩 designAngleTicksInverted10: width: ${width} >= ${config.render.ruler.tickDensityThreshold_10}, adding more ticks, value: ${value.value}, unit: ${unit}, unitDigt: ${unitDigt}`);
-                            result.push(...(0, exports.designAngleTicksInverted10)(slide, view, lane, basePosition, startPosition, endPosition, quarter, sign, value.value, unitDigt - 1, widthValueRatio));
+                            result.push(...(0, exports.designAngleTicksInverted10)(slide, view, lane, periodicBase, startPosition, endPosition, quarter, sign, value.value, unitDigt - 1, widthValueRatio));
                             break;
                         case config_json_3.default.render.ruler.tickDensityThreshold_5 <= width:
                             // console.log("🚩 designAngleTicksInverted10: config.render.ruler.tickDensityThreshold_5 <= width");
                             result.push({
-                                value: { value: Calculation.roundE(base + (unit * (b + 0.5)), unitDigt - 3), basePosition, quarter, },
+                                value: { value: Calculation.roundE(base + (unit * (b + 0.5)), unitDigt - 3), basePosition: periodicBase, quarter, },
                                 type: Type.getNextTickType(tick.type, "shorter"),
                             });
                             break;
@@ -8339,15 +8339,15 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         return result.filter(isTargetSpan);
     };
     exports.designAngleTicksInverted10 = designAngleTicksInverted10;
-    const designAngleTicks10 = (slide, view, lane, startPosition, endPosition, angleBase, widthValueRatio) => {
-        // console.log(`🚀 designAngleTicks10: startPosition: ${startPosition}, endPosition: ${endPosition}, angleBase: ${angleBase}`);
+    const designAngleTicks10 = (slide, view, lane, periodicBase, startPosition, endPosition, angleBase, widthValueRatio) => {
+        // console.log(`🚀 designAngleTicks10: periodicBase: ${periodicBase}, startPosition: ${startPosition}, endPosition: ${endPosition}, angleBase: ${angleBase}`);
         const isInverted = (0, exports.isInvertedSlide)(slide);
-        const period = (0, exports.getPrimaryPeriod)(lane);
-        const basePosition = Math.floor(startPosition / period) * period;
+        // const period = getPrimaryPeriod(lane)!;
+        // const periodicBase = Math.floor(startPosition /period) * period;
         const angleUnit = 15;
         const positionUnit = (angleUnit / 360) * 2 * Math.PI;
-        const startAngleTick = (0, exports.getAngleTick)(lane, angleBase, basePosition);
-        const endAngleTick = (0, exports.getAngleTick)(lane, (angleBase + angleUnit) % 360, basePosition + positionUnit);
+        const startAngleTick = (0, exports.getAngleTick)(lane, angleBase, periodicBase);
+        const endAngleTick = (0, exports.getAngleTick)(lane, (angleBase + angleUnit) % 360, periodicBase + positionUnit);
         // console.log(`designAngleTicks10: startAngleTick: ${JSON.stringify(startAngleTick)}, endAngleTick: ${JSON.stringify(endAngleTick)}`);
         const startAngleTickRawValue = Type.getExValueNumber(startAngleTick.value);
         const endAngleTickRawValue = Type.getExValueNumber(endAngleTick.value);
@@ -8369,10 +8369,10 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
             const base = 0;
             // console.log(`designAngleTicks10: startAngleTickValue: ${startAngleTickValue}, endAngleTickValue: ${endAngleTickValue}, base: ${base}, unitDigt: ${unitDigt}, isReverse: ${isReverse}, isInverted: ${isInverted}, isMinus: ${isMinus}`);
             if ((isInverted === isReverse) !== isMinus) {
-                return (0, exports.designAngleTicksRegular10)(slide, view, lane, basePosition, startPosition, endPosition, quarter, sign, base, unitDigt, widthValueRatio);
+                return (0, exports.designAngleTicksRegular10)(slide, view, lane, periodicBase, startPosition, endPosition, quarter, sign, base, unitDigt, widthValueRatio);
             }
             else {
-                return (0, exports.designAngleTicksInverted10)(slide, view, lane, basePosition, endPosition, startPosition, quarter, sign, base, unitDigt, widthValueRatio);
+                return (0, exports.designAngleTicksInverted10)(slide, view, lane, periodicBase, endPosition, startPosition, quarter, sign, base, unitDigt, widthValueRatio);
             }
         }
         return [];
@@ -8382,7 +8382,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
     exports.getMajorRateCore = getMajorRateCore;
     const getMajorRateFromAngle = (angle, angleUnit) => (0, exports.getMajorRateCore)(angle) / (0, exports.getMajorRateCore)(angleUnit);
     exports.getMajorRateFromAngle = getMajorRateFromAngle;
-    const designAngleTicks30 = (slide, view, lane, base, startPosition, endPosition, angleBase) => {
+    const designAngleTicks30 = (slide, view, lane, periodicBase, base, startPosition, endPosition, angleBase) => {
         const result = [];
         const angleUnit = 15;
         const unit = Math.PI / 12;
@@ -8416,7 +8416,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                         value: Type.getTickValue(nextAngleTick),
                         position: (0, exports.getSlidePosition)(slide, nextPosition),
                     });
-                    result.push(...(0, exports.designAngleTicks10)(slide, view, lane, Math.max(position, startPosition), Math.min(endPosition, position + unit), angle, widthValueRatio));
+                    result.push(...(0, exports.designAngleTicks10)(slide, view, lane, periodicBase, Math.max(position, startPosition), Math.min(endPosition, position + unit), angle, widthValueRatio));
                     break;
                 default:
                     break;
@@ -8427,7 +8427,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         return result;
     };
     exports.designAngleTicks30 = designAngleTicks30;
-    const designAngleTicks90 = (slide, view, lane, base, startPosition, endPosition, angleBase) => {
+    const designAngleTicks90 = (slide, view, lane, periodicBase, base, startPosition, endPosition, angleBase) => {
         const result = [];
         const angleUnit = 30;
         const unit = Math.PI / 6;
@@ -8457,7 +8457,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
             }
             if (config_json_3.default.render.ruler.tickDensityThreshold_5 <= width) {
                 // console.log(`designAngleTicks90: position: ${position}, angle: ${angle}, width: ${width} => 10`);
-                result.push(...(0, exports.designAngleTicks30)(slide, view, lane, position, Math.max(position, startPosition), Math.min(endPosition, position + unit), angle));
+                result.push(...(0, exports.designAngleTicks30)(slide, view, lane, periodicBase, position, Math.max(position, startPosition), Math.min(endPosition, position + unit), angle));
             }
             else if (config_json_3.default.render.ruler.tickDensityThreshold_5 <= width * majorRate || angleBase === angle) {
                 // console.log(`designAngleTicks90: label: ${angleTick.label ?? "$LABEL"} position: ${position}, angle: ${angle}, width: ${width} => 5`);
@@ -8474,14 +8474,14 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         return result;
     };
     exports.designAngleTicks90 = designAngleTicks90;
-    const designAngleTicks360 = (slide, view, lane, base, lowPosition, highPosition) => {
+    const designAngleTicks360 = (slide, view, lane, periodicBase, lowPosition, highPosition) => {
         const result = [];
         const angleUnit = 90;
         const unit = Math.PI / 2;
-        const start = Math.max(0, Math.floor((lowPosition - base) / unit));
+        const start = Math.max(0, Math.floor((lowPosition - periodicBase) / unit));
         let i = start;
         const end = 360 / angleUnit;
-        let position = base + (i * unit);
+        let position = periodicBase + (i * unit);
         let tickType = undefined;
         while (position < highPosition && i < end) {
             const angle = i * angleUnit;
@@ -8506,7 +8506,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
             }
             if (config_json_3.default.render.ruler.tickDensityThreshold_5 <= width) {
                 // console.log(`designAngleTicks360: position: ${position}, angle: ${angle}, width: ${width} => 10`);
-                result.push(...(0, exports.designAngleTicks90)(slide, view, lane, position, Math.max(position, lowPosition), highPosition, angle));
+                result.push(...(0, exports.designAngleTicks90)(slide, view, lane, periodicBase, position, Math.max(position, lowPosition), highPosition, angle));
             }
             // else if (config.render.ruler.tickDensityThreshold_5 <= width *majorRate)
             else if (config_json_3.default.render.ruler.tickDensityThreshold_E3 <= width) {
@@ -8524,7 +8524,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                     }, type }));
             }
             ++i;
-            position = base + (i * unit);
+            position = periodicBase + (i * unit);
         }
         return result;
     };
