@@ -8171,7 +8171,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                 break;
             case config_json_3.default.render.ruler.tickDensityThreshold_5 <= width * majorRate:
                 type = "long";
-                color = absoluteLog10 % 3 === 0 ? color : (color !== null && color !== void 0 ? color : "gray");
+                // color = absoluteLog10 %3 === 0 ? color: (color ?? "gray");
                 break;
             case config_json_3.default.render.ruler.tickDensityThreshold_E3 <= width * majorRate * 1.5 && 5 === b:
                 type = "medium";

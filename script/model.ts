@@ -1388,7 +1388,7 @@ export const makeTick = (tick: Omit<Type.Tick, "type" | "isShowLabel">, width: n
         break;
     case config.render.ruler.tickDensityThreshold_5 <= width *majorRate:
         type = "long";
-        color = absoluteLog10 %3 === 0 ? color: (color ?? "gray");
+        // color = absoluteLog10 %3 === 0 ? color: (color ?? "gray");
         break;
     case config.render.ruler.tickDensityThreshold_E3 <= width *majorRate *1.5 && 5 === b:
         type = "medium";
