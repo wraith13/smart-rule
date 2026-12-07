@@ -8602,7 +8602,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                     ticks.push({
                         value: a,
                         type: "long",
-                        color: 0 === Math.abs(digit) % 3 ? undefined : "gray",
+                        // color: 0 === Math.abs(digit) %3 ? undefined: "gray",
                     });
                     ticks.push({ value: a * 5, type: "medium", });
                     break;
@@ -8614,7 +8614,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                             ticks.push({
                                 value: a,
                                 type: 0 === absoluteLog10 % (digitIndex * 3) ? "long" : "short",
-                                color: (0, exports.getDigitIndexFromWidth)(width * 0.5) <= digitIndex || 0 === absoluteLog10 % (digitIndex * 9) ? undefined : "gray",
+                                // color: getDigitIndexFromWidth(width *0.5) <= digitIndex || 0 === absoluteLog10 %(digitIndex *9) ? undefined: "gray",
                             });
                         }
                     }

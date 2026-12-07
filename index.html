@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Sat Dec 05 2026 23:11:13 GMT+0900 (日本標準時)
+    build at: Mon Dec 07 2026 01:38:57 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -711,8 +711,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Sat Dec 05 2026 23:11:13 GMT+0900 (日本標準時)",
-    tick: 1796479873887
+    at: "Mon Dec 07 2026 01:38:57 GMT+0900 (日本標準時)",
+    tick: 1796575137243
 };
 const evilCommonjsConfig = {
     "log": {
@@ -9676,7 +9676,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                     ticks.push({
                         value: a,
                         type: "long",
-                        color: 0 === Math.abs(digit) % 3 ? undefined : "gray",
+                        // color: 0 === Math.abs(digit) %3 ? undefined: "gray",
                     });
                     ticks.push({ value: a * 5, type: "medium", });
                     break;
@@ -9688,7 +9688,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                             ticks.push({
                                 value: a,
                                 type: 0 === absoluteLog10 % (digitIndex * 3) ? "long" : "short",
-                                color: (0, exports.getDigitIndexFromWidth)(width * 0.5) <= digitIndex || 0 === absoluteLog10 % (digitIndex * 9) ? undefined : "gray",
+                                // color: getDigitIndexFromWidth(width *0.5) <= digitIndex || 0 === absoluteLog10 %(digitIndex *9) ? undefined: "gray",
                             });
                         }
                     }

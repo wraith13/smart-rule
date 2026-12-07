@@ -1927,7 +1927,7 @@ export const designLogarithmicTicks = (slide: Type.SlideUnit, view: Type.View, l
             ({
                 value: a,
                 type: "long",
-                color: 0 === Math.abs(digit) %3 ? undefined: "gray",
+                // color: 0 === Math.abs(digit) %3 ? undefined: "gray",
             });
             ticks.push({ value: a *5, type: "medium", });
             break;
@@ -1942,7 +1942,7 @@ export const designLogarithmicTicks = (slide: Type.SlideUnit, view: Type.View, l
                     ({
                         value: a,
                         type: 0 === absoluteLog10 %(digitIndex *3) ? "long": "short",
-                        color: getDigitIndexFromWidth(width *0.5) <= digitIndex || 0 === absoluteLog10 %(digitIndex *9) ? undefined: "gray",
+                        // color: getDigitIndexFromWidth(width *0.5) <= digitIndex || 0 === absoluteLog10 %(digitIndex *9) ? undefined: "gray",
                     });
                 }
             }
