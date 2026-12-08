@@ -122,6 +122,8 @@ export const renderer = (model: Type.Model, view: Type.View, dirty: Set<string>,
             case "LAYERS":
                 makeSureAreaLayer();
                 makeSureHorizontalRulesLayer();
+                makeSureHorizontalRulesAreaLayer();
+                makeSureHorizontalRulesTickLayer();
                 makeSureCursorLayer();
                 makeSureTickLayer();
                 makeSureLabelLayer();
@@ -216,9 +218,32 @@ export const makeSureAreaLayer = () => SVG.makeSure
         class: "area-layer",
     }
 );
-export const horizontalRulesLayerSource = { tag: "g", class: "horizontal-rules-layer", style: "opacity: 0.2" } as const;
-export const getHorizontalRulesLayer = () => SVG.get(UI.rulerSvg, horizontalRulesLayerSource);
-export const makeSureHorizontalRulesLayer = () => SVG.makeSure(UI.rulerSvg, horizontalRulesLayerSource);
+
+export const makeSureHorizontalRulesLayer = () => SVG.makeSure
+(
+    UI.rulerSvg,
+    {
+        tag: "g",
+        class: "horizontal-rules-layer",
+        style: "opacity: 0.2"
+    }
+);
+export const makeSureHorizontalRulesAreaLayer = () => SVG.makeSure
+(
+    makeSureHorizontalRulesLayer(),
+    {
+        tag: "g",
+        class: "area-layer",
+    }
+);
+export const makeSureHorizontalRulesTickLayer = () => SVG.makeSure
+(
+    makeSureHorizontalRulesLayer(),
+    {
+        tag: "g",
+        class: "tick-layer",
+    }
+);
 export const cursorLayerSource = { tag: "g", class: "cursor-line-layer", } as const;
 export const getCursorLayer = () => SVG.get(UI.rulerSvg, cursorLayerSource);
 export const makeSureCursorLayer = () => SVG.makeSure(UI.rulerSvg, cursorLayerSource);
