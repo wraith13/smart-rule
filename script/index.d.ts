@@ -1847,6 +1847,7 @@ declare module "script/ruler" {
     };
     export const drawLane: (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane) => void;
     export const getHorizontalRulesLaneIndex: () => number;
+    export const drawHorizontalRulesAreas: (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.LaneContent["areas"]) => void;
     export const drawHorizontalRulesTicks: (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane, content: Type.LaneContent) => void;
     export const drawHorizontalRulesLayer: (view: Type.View) => void;
     export const drawCursorLaneArea: (view: Type.View, group: SVGGElement, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.Area[]) => void;

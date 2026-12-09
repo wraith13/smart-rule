@@ -10280,7 +10280,7 @@ define("script/document", ["require", "exports", "script/element"], function (re
 define("script/ruler", ["require", "exports", "script/locale", "script/type", "script/calculation", "script/model", "script/ui", "script/theme", "script/render", "script/document", "script/svg", "script/comparer", "resource/config"], function (require, exports, Locale, Type, Calculation, Model, UI, Theme, Render, DOCUMENT, SVG, Comparer, config_json_6) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.initialize = exports.getRulerWidth = exports.getCursorLaneWidth = exports.getCursorLaneLength = exports.getCursorLaneBezelWidth = exports.resize = exports.drawLaneUnitPopup = exports.drawLanePropertyPopup = exports.drawPopup = exports.drawCursorHandle = exports.drawCursorLine = exports.getCursorColor = exports.slideCursor = exports.snapHorizontalPosition = exports.snapVerticalPosition = exports.getAreaPositions = exports.nextPosition = exports.snapPosition = exports.regulateReferencePositions = exports.getReferenceLaneIndexFromEvent = exports.garbageCollectCursors = exports.garbageCollectLanes = exports.drawTicks = exports.calculateMinimumFractionDigits = exports.isShowLabel = exports.getFractionDigitsFromUnit = exports.makeShortNumberLabel = exports.makeNumberLabel = exports.makeNumberLabelPart = exports.drawAreas = exports.getAreaFill = exports.drawCursorLane = exports.drawCursorLaneTicks = exports.drawCursorLaneArea = exports.drawHorizontalRulesLayer = exports.drawHorizontalRulesTicks = exports.getHorizontalRulesLaneIndex = exports.drawLane = exports.drawLeveledText = exports.getLeftOfCursorLane = exports.getLeftOfLane = exports.makeSureSlide = exports.makeStops = exports.makeVerticalGradient = exports.makeLinerGradient = exports.drawGradientDefines = exports.getLaneIndexFromPosition = exports.makeSureLabelLayer = exports.makeSureTickLayer = exports.makeSureCursorLayer = exports.getCursorLayer = exports.cursorLayerSource = exports.makeSureHorizontalRulesTickLayer = exports.makeSureHorizontalRulesAreaLayer = exports.makeSureHorizontalRulesLayer = exports.makeSureAreaLayer = exports.renderer = exports.isShowCursor = exports.setLaneWidth = exports.cursorLaneWidth = exports.toggleFoldCursorLane = exports.isFoldedCursorLane = exports.LaneWidths = exports.scale = void 0;
+    exports.initialize = exports.getRulerWidth = exports.getCursorLaneWidth = exports.getCursorLaneLength = exports.getCursorLaneBezelWidth = exports.resize = exports.drawLaneUnitPopup = exports.drawLanePropertyPopup = exports.drawPopup = exports.drawCursorHandle = exports.drawCursorLine = exports.getCursorColor = exports.slideCursor = exports.snapHorizontalPosition = exports.snapVerticalPosition = exports.getAreaPositions = exports.nextPosition = exports.snapPosition = exports.regulateReferencePositions = exports.getReferenceLaneIndexFromEvent = exports.garbageCollectCursors = exports.garbageCollectLanes = exports.drawTicks = exports.calculateMinimumFractionDigits = exports.isShowLabel = exports.getFractionDigitsFromUnit = exports.makeShortNumberLabel = exports.makeNumberLabel = exports.makeNumberLabelPart = exports.drawAreas = exports.getAreaFill = exports.drawCursorLane = exports.drawCursorLaneTicks = exports.drawCursorLaneArea = exports.drawHorizontalRulesLayer = exports.drawHorizontalRulesTicks = exports.drawHorizontalRulesAreas = exports.getHorizontalRulesLaneIndex = exports.drawLane = exports.drawLeveledText = exports.getLeftOfCursorLane = exports.getLeftOfLane = exports.makeSureSlide = exports.makeStops = exports.makeVerticalGradient = exports.makeLinerGradient = exports.drawGradientDefines = exports.getLaneIndexFromPosition = exports.makeSureLabelLayer = exports.makeSureTickLayer = exports.makeSureCursorLayer = exports.getCursorLayer = exports.cursorLayerSource = exports.makeSureHorizontalRulesTickLayer = exports.makeSureHorizontalRulesAreaLayer = exports.makeSureHorizontalRulesLayer = exports.makeSureAreaLayer = exports.renderer = exports.isShowCursor = exports.setLaneWidth = exports.cursorLaneWidth = exports.toggleFoldCursorLane = exports.isFoldedCursorLane = exports.LaneWidths = exports.scale = void 0;
     Locale = __importStar(Locale);
     Type = __importStar(Type);
     Calculation = __importStar(Calculation);
@@ -10747,6 +10747,71 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     exports.drawLane = drawLane;
     const getHorizontalRulesLaneIndex = () => parseInt(UI.SettingsPanel.horizontalRulesSelect.value);
     exports.getHorizontalRulesLaneIndex = getHorizontalRulesLaneIndex;
+    const drawHorizontalRulesAreas = (view, slide, lane, areas) => {
+        var _a, _b, _c;
+        const layer = (0, exports.makeSureHorizontalRulesAreaLayer)();
+        const width = layer.ownerSVGElement.viewBox.baseVal.width;
+        const isInvert = Model.isInvertedLane(lane);
+        for (const area of areas) {
+            const lowerPosition = undefined === area.lowerBound ?
+                ((!isInvert) ? 0 : layer.ownerSVGElement.viewBox.baseVal.height) :
+                Model.getPositionAt(slide, lane, area.lowerBound, view);
+            const upperPosition = undefined === area.upperBound ?
+                ((!isInvert) ? layer.ownerSVGElement.viewBox.baseVal.height : 0) :
+                Model.getPositionAt(slide, lane, area.upperBound, view);
+            const y = Math.max(0, (!isInvert) ? lowerPosition : upperPosition);
+            const height = Math.min(layer.ownerSVGElement.viewBox.baseVal.height - y, (!isInvert) ? upperPosition - y : lowerPosition - y);
+            if (0 < height) {
+                const hasDetails = 0 < ((_a = area.details) !== null && _a !== void 0 ? _a : []).length;
+                if (hasDetails) {
+                    layer.appendChild(SVG.make({
+                        tag: "rect",
+                        class: "area",
+                        x: 0,
+                        y: y,
+                        width,
+                        height,
+                        fill: (0, exports.getAreaFill)(isInvert, area),
+                    }));
+                    if ("none" !== ((_b = area.overlay) !== null && _b !== void 0 ? _b : "none")) {
+                        layer.appendChild(SVG.make({
+                            tag: "rect",
+                            class: "area",
+                            x: 0,
+                            y: y,
+                            width,
+                            height,
+                            fill: `url(#overlay-${area.overlay}-gradient)`,
+                        }));
+                    }
+                    (0, exports.drawHorizontalRulesAreas)(view, slide, lane, area.details);
+                }
+                else {
+                    layer.appendChild(SVG.make({
+                        tag: "rect",
+                        class: "area",
+                        x: 0,
+                        y: y,
+                        width,
+                        height,
+                        fill: (0, exports.getAreaFill)(isInvert, area),
+                    }));
+                    if ("none" !== ((_c = area.overlay) !== null && _c !== void 0 ? _c : "none")) {
+                        layer.appendChild(SVG.make({
+                            tag: "rect",
+                            class: "area",
+                            x: 0,
+                            y: y,
+                            width,
+                            height,
+                            fill: `url(#overlay-${area.overlay}-gradient)`,
+                        }));
+                    }
+                }
+            }
+        }
+    };
+    exports.drawHorizontalRulesAreas = drawHorizontalRulesAreas;
     const drawHorizontalRulesTicks = (view, slide, lane, content) => {
         var _a;
         const layer = (0, exports.makeSureHorizontalRulesTickLayer)();
@@ -10769,14 +10834,15 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     };
     exports.drawHorizontalRulesTicks = drawHorizontalRulesTicks;
     const drawHorizontalRulesLayer = (view) => {
-        const tickLayer = (0, exports.makeSureHorizontalRulesTickLayer)();
-        tickLayer.innerHTML = "";
         const areaLayer = (0, exports.makeSureHorizontalRulesAreaLayer)();
         areaLayer.innerHTML = "";
+        const tickLayer = (0, exports.makeSureHorizontalRulesTickLayer)();
+        tickLayer.innerHTML = "";
         const laneIndex = (0, exports.getHorizontalRulesLaneIndex)();
         if (0 <= laneIndex && laneIndex < Model.getAllLaneCount()) {
             const { slide, lane } = Model.getSlideAndLane(laneIndex);
             const content = Model.designTicks(slide, view, lane, Model.makePositionTickWindowFromWindow());
+            (0, exports.drawHorizontalRulesAreas)(view, slide, lane, content.areas);
             (0, exports.drawHorizontalRulesTicks)(view, slide, lane, content);
         }
     };

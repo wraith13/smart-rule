@@ -605,6 +605,96 @@ export const drawLane = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane
 };
 export const getHorizontalRulesLaneIndex = (): number =>
     parseInt(UI.SettingsPanel.horizontalRulesSelect.value);
+export const drawHorizontalRulesAreas = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.LaneContent["areas"]): void =>
+{
+    const layer = makeSureHorizontalRulesAreaLayer();
+    const width = layer.ownerSVGElement!.viewBox.baseVal.width;
+    const isInvert = Model.isInvertedLane(lane);
+    for(const area of areas)
+    {
+        const lowerPosition = undefined === area.lowerBound ?
+            (( ! isInvert) ? 0: layer.ownerSVGElement!.viewBox.baseVal.height):
+            Model.getPositionAt(slide, lane, area.lowerBound, view);
+        const upperPosition = undefined === area.upperBound ?
+            (( ! isInvert) ? layer.ownerSVGElement!.viewBox.baseVal.height: 0):
+            Model.getPositionAt(slide, lane, area.upperBound, view);
+        const y = Math.max(0, ( ! isInvert) ? lowerPosition: upperPosition);
+        const height = Math.min
+        (
+            layer.ownerSVGElement!.viewBox.baseVal.height -y,
+            ( ! isInvert) ? upperPosition -y: lowerPosition -y
+        );
+        if (0 < height)
+        {
+            const hasDetails = 0 < (area.details ?? []).length;
+            if (hasDetails)
+            {
+                layer.appendChild
+                (
+                    SVG.make
+                    ({
+                        tag: "rect",
+                        class: "area",
+                        x: 0,
+                        y: y,
+                        width,
+                        height,
+                        fill: getAreaFill(isInvert, area),
+                    })
+                );
+                if ("none" !== (area.overlay ?? "none"))
+                {
+                    layer.appendChild
+                    (
+                        SVG.make
+                        ({
+                            tag: "rect",
+                            class: "area",
+                            x: 0,
+                            y: y,
+                            width,
+                            height,
+                            fill: `url(#overlay-${area.overlay}-gradient)`,
+                        })
+                    );
+                }
+                drawHorizontalRulesAreas(view, slide, lane, area.details!);
+            }
+            else
+            {
+                layer.appendChild
+                (
+                    SVG.make
+                    ({
+                        tag: "rect",
+                        class: "area",
+                        x: 0,
+                        y: y,
+                        width,
+                        height,
+                        fill: getAreaFill(isInvert, area),
+                    })
+                );
+                if ("none" !== (area.overlay ?? "none"))
+                {
+                    layer.appendChild
+                    (
+                        SVG.make
+                        ({
+                            tag: "rect",
+                            class: "area",
+                            x: 0,
+                            y: y,
+                            width,
+                            height,
+                            fill: `url(#overlay-${area.overlay}-gradient)`,
+                        })
+                    );
+                }
+            }
+        }
+    }
+};
 export const drawHorizontalRulesTicks = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane, content: Type.LaneContent): void =>
 {
     const layer = makeSureHorizontalRulesTickLayer();
@@ -658,6 +748,7 @@ export const drawHorizontalRulesLayer = (view: Type.View): void =>
     {
         const { slide, lane } = Model.getSlideAndLane(laneIndex);
         const content = Model.designTicks(slide, view, lane, Model.makePositionTickWindowFromWindow());
+        drawHorizontalRulesAreas(view, slide, lane, content.areas);
         drawHorizontalRulesTicks(view, slide, lane, content);
     }
 };
