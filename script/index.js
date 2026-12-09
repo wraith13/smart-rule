@@ -10748,7 +10748,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     const getHorizontalRulesLaneIndex = () => parseInt(UI.SettingsPanel.horizontalRulesSelect.value);
     exports.getHorizontalRulesLaneIndex = getHorizontalRulesLaneIndex;
     const drawHorizontalRulesAreas = (view, slide, lane, areas) => {
-        var _a, _b, _c;
+        var _a, _b;
         const layer = (0, exports.makeSureHorizontalRulesAreaLayer)();
         const width = layer.ownerSVGElement.viewBox.baseVal.width;
         const isInvert = Model.isInvertedLane(lane);
@@ -10762,8 +10762,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             const y = Math.max(0, (!isInvert) ? lowerPosition : upperPosition);
             const height = Math.min(layer.ownerSVGElement.viewBox.baseVal.height - y, (!isInvert) ? upperPosition - y : lowerPosition - y);
             if (0 < height) {
-                const hasDetails = 0 < ((_a = area.details) !== null && _a !== void 0 ? _a : []).length;
-                if (hasDetails) {
+                if (undefined !== area.lowerBound && undefined !== area.upperBound) {
                     layer.appendChild(SVG.make({
                         tag: "rect",
                         class: "area",
@@ -10773,7 +10772,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                         height,
                         fill: (0, exports.getAreaFill)(isInvert, area),
                     }));
-                    if ("none" !== ((_b = area.overlay) !== null && _b !== void 0 ? _b : "none")) {
+                    if ("none" !== ((_a = area.overlay) !== null && _a !== void 0 ? _a : "none")) {
                         layer.appendChild(SVG.make({
                             tag: "rect",
                             class: "area",
@@ -10784,29 +10783,10 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                             fill: `url(#overlay-${area.overlay}-gradient)`,
                         }));
                     }
-                    (0, exports.drawHorizontalRulesAreas)(view, slide, lane, area.details);
                 }
-                else {
-                    layer.appendChild(SVG.make({
-                        tag: "rect",
-                        class: "area",
-                        x: 0,
-                        y: y,
-                        width,
-                        height,
-                        fill: (0, exports.getAreaFill)(isInvert, area),
-                    }));
-                    if ("none" !== ((_c = area.overlay) !== null && _c !== void 0 ? _c : "none")) {
-                        layer.appendChild(SVG.make({
-                            tag: "rect",
-                            class: "area",
-                            x: 0,
-                            y: y,
-                            width,
-                            height,
-                            fill: `url(#overlay-${area.overlay}-gradient)`,
-                        }));
-                    }
+                const hasDetails = 0 < ((_b = area.details) !== null && _b !== void 0 ? _b : []).length;
+                if (hasDetails) {
+                    (0, exports.drawHorizontalRulesAreas)(view, slide, lane, area.details);
                 }
             }
         }

@@ -626,71 +626,42 @@ export const drawHorizontalRulesAreas = (view: Type.View, slide: Type.SlideUnit,
         );
         if (0 < height)
         {
+            if (undefined !== area.lowerBound && undefined !== area.upperBound)
+            {
+                layer.appendChild
+                (
+                    SVG.make
+                    ({
+                        tag: "rect",
+                        class: "area",
+                        x: 0,
+                        y: y,
+                        width,
+                        height,
+                        fill: getAreaFill(isInvert, area),
+                    })
+                );
+                if ("none" !== (area.overlay ?? "none"))
+                {
+                    layer.appendChild
+                    (
+                        SVG.make
+                        ({
+                            tag: "rect",
+                            class: "area",
+                            x: 0,
+                            y: y,
+                            width,
+                            height,
+                            fill: `url(#overlay-${area.overlay}-gradient)`,
+                        })
+                    );
+                }
+            }
             const hasDetails = 0 < (area.details ?? []).length;
             if (hasDetails)
             {
-                layer.appendChild
-                (
-                    SVG.make
-                    ({
-                        tag: "rect",
-                        class: "area",
-                        x: 0,
-                        y: y,
-                        width,
-                        height,
-                        fill: getAreaFill(isInvert, area),
-                    })
-                );
-                if ("none" !== (area.overlay ?? "none"))
-                {
-                    layer.appendChild
-                    (
-                        SVG.make
-                        ({
-                            tag: "rect",
-                            class: "area",
-                            x: 0,
-                            y: y,
-                            width,
-                            height,
-                            fill: `url(#overlay-${area.overlay}-gradient)`,
-                        })
-                    );
-                }
                 drawHorizontalRulesAreas(view, slide, lane, area.details!);
-            }
-            else
-            {
-                layer.appendChild
-                (
-                    SVG.make
-                    ({
-                        tag: "rect",
-                        class: "area",
-                        x: 0,
-                        y: y,
-                        width,
-                        height,
-                        fill: getAreaFill(isInvert, area),
-                    })
-                );
-                if ("none" !== (area.overlay ?? "none"))
-                {
-                    layer.appendChild
-                    (
-                        SVG.make
-                        ({
-                            tag: "rect",
-                            class: "area",
-                            x: 0,
-                            y: y,
-                            width,
-                            height,
-                            fill: `url(#overlay-${area.overlay}-gradient)`,
-                        })
-                    );
-                }
             }
         }
     }
