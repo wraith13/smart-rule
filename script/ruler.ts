@@ -225,7 +225,6 @@ export const makeSureHorizontalRulesLayer = () => SVG.makeSure
     {
         tag: "g",
         class: "horizontal-rules-layer",
-        style: "opacity: 0.2"
     }
 );
 export const makeSureHorizontalRulesAreaLayer = () => SVG.makeSure
@@ -669,6 +668,7 @@ export const drawHorizontalRulesAreas = (view: Type.View, slide: Type.SlideUnit,
 export const drawHorizontalRulesTicks = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane, content: Type.LaneContent): void =>
 {
     const layer = makeSureHorizontalRulesTickLayer();
+    layer.style.opacity = Theme.resolve(config.render.ruler.horizontalRules.ticksOpacity).toString();
     const isPrimaryLane = Model.isPrimaryLane(lane);
     for(const tick of content.ticks)
     {

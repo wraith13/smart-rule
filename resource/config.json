@@ -250,7 +250,13 @@
             "tickDensityThreshold_E3": 5,
             "tickDensityThreshold_1": 9,
             "tickDensityThreshold_5": 15,
-            "tickDensityThreshold_10": 35
+            "tickDensityThreshold_10": 35,
+            "horizontalRules": {
+                "ticksOpacity": {
+                    "light": 0.15,
+                    "dark": 0.20
+                }
+            }
         }
     }
 }

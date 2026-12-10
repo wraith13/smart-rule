@@ -2150,6 +2150,12 @@ declare module "script/json-eval-updater" {
                     tickDensityThreshold_1: number;
                     tickDensityThreshold_5: number;
                     tickDensityThreshold_10: number;
+                    horizontalRules: {
+                        ticksOpacity: {
+                            light: number;
+                            dark: number;
+                        };
+                    };
                 };
             };
         };

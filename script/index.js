@@ -911,7 +911,13 @@ define("resource/config", [], {
             "tickDensityThreshold_E3": 5,
             "tickDensityThreshold_1": 9,
             "tickDensityThreshold_5": 15,
-            "tickDensityThreshold_10": 35
+            "tickDensityThreshold_10": 35,
+            "horizontalRules": {
+                "ticksOpacity": {
+                    "light": 0.15,
+                    "dark": 0.20
+                }
+            }
         }
     }
 });
@@ -10458,7 +10464,6 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     const makeSureHorizontalRulesLayer = () => SVG.makeSure(UI.rulerSvg, {
         tag: "g",
         class: "horizontal-rules-layer",
-        style: "opacity: 0.2"
     });
     exports.makeSureHorizontalRulesLayer = makeSureHorizontalRulesLayer;
     const makeSureHorizontalRulesAreaLayer = () => SVG.makeSure((0, exports.makeSureHorizontalRulesLayer)(), {
@@ -10795,6 +10800,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     const drawHorizontalRulesTicks = (view, slide, lane, content) => {
         var _a;
         const layer = (0, exports.makeSureHorizontalRulesTickLayer)();
+        layer.style.opacity = Theme.resolve(config_json_6.default.render.ruler.horizontalRules.ticksOpacity).toString();
         const isPrimaryLane = Model.isPrimaryLane(lane);
         for (const tick of content.ticks) {
             if ((0, exports.isShowLabel)(tick)) {
