@@ -252,6 +252,10 @@
             "tickDensityThreshold_5": 15,
             "tickDensityThreshold_10": 35,
             "horizontalRules": {
+                "areasOpacity": {
+                    "light": 0.40,
+                    "dark": 0.50
+                },
                 "ticksOpacity": {
                     "light": 0.15,
                     "dark": 0.20

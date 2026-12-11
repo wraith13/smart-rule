@@ -607,6 +607,7 @@ export const getHorizontalRulesLaneIndex = (): number =>
 export const drawHorizontalRulesAreas = (view: Type.View, slide: Type.SlideUnit, lane: Type.Lane, areas: Type.LaneContent["areas"]): void =>
 {
     const layer = makeSureHorizontalRulesAreaLayer();
+    layer.style.opacity = Theme.resolve(config.render.ruler.horizontalRules.areasOpacity).toString();
     const width = layer.ownerSVGElement!.viewBox.baseVal.width;
     const isInvert = Model.isInvertedLane(lane);
     for(const area of areas)

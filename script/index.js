@@ -913,6 +913,10 @@ define("resource/config", [], {
             "tickDensityThreshold_5": 15,
             "tickDensityThreshold_10": 35,
             "horizontalRules": {
+                "areasOpacity": {
+                    "light": 0.40,
+                    "dark": 0.50
+                },
                 "ticksOpacity": {
                     "light": 0.15,
                     "dark": 0.20
@@ -10755,6 +10759,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     const drawHorizontalRulesAreas = (view, slide, lane, areas) => {
         var _a, _b;
         const layer = (0, exports.makeSureHorizontalRulesAreaLayer)();
+        layer.style.opacity = Theme.resolve(config_json_6.default.render.ruler.horizontalRules.areasOpacity).toString();
         const width = layer.ownerSVGElement.viewBox.baseVal.width;
         const isInvert = Model.isInvertedLane(lane);
         for (const area of areas) {
