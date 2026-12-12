@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Fri Dec 11 2026 07:14:33 GMT+0900 (日本標準時)
+    build at: Sat Dec 12 2026 22:43:25 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -620,8 +620,12 @@ button:focus
                 </select>
             </label>
             <label>
-                <input type="checkbox" id="show-cursor-checkbox" checked />
                 <span data-lang-key="Show cursor"></span>
+                <select id="cursor-select">
+                    <option value="none" selected><span data-lang-key="Hide"></span></option>
+                    <option value="compact"><span data-lang-key="Compact"></span></option>
+                    <option value="individual"><span data-lang-key="Individual"></span></option>
+                </select>
             </label>
             <label>
                 <span data-lang-key="Horizontal rules"></span>
@@ -711,8 +715,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Fri Dec 11 2026 07:14:33 GMT+0900 (日本標準時)",
-    tick: 1796940873188
+    at: "Sat Dec 12 2026 22:43:25 GMT+0900 (日本標準時)",
+    tick: 1797083005676
 };
 const evilCommonjsConfig = {
     "log": {
@@ -1150,6 +1154,8 @@ define("resource/lang/en", [], {
     "NNN years": "NNN years",
     "NNN PPP years": "NNN PPP years",
     "Hide": "Hide",
+    "Compact": "Compact",
+    "Individual": "Individual",
     "GitHub repository": "GitHub repository"
 });
 define("resource/lang/ja", [], {
@@ -1194,6 +1200,8 @@ define("resource/lang/ja", [], {
     "NNN years": "NNN 年間",
     "NNN PPP years": "NNN PPP年間",
     "Hide": "非表示",
+    "Compact": "コンパクト",
+    "Individual": "個別",
     "GitHub repository": "GitHub リポジトリ"
 });
 define("script/locale", ["require", "exports", "resource/lang/en", "resource/lang/ja"], function (require, exports, en_json_1, ja_json_1) {

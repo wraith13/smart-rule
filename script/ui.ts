@@ -108,7 +108,7 @@ export namespace SettingsPanel
     export const approximateSymbolSelect = HTML.getElementById("select", "approximate-symbol-select");
     export const rangeSymbolSelect = HTML.getElementById("select", "range-symbol-select");
     export const orSymbolSelect = HTML.getElementById("select", "or-symbol-select");
-    export const showCursorCheckbox = HTML.getElementById("input", "show-cursor-checkbox");
+    export const cursorSelect = HTML.getElementById("select", "cursor-select");
     export const horizontalRulesSelect = HTML.getElementById("select", "horizontal-rules-select");
 }
 export namespace ControlPanel

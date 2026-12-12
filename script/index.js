@@ -76,6 +76,8 @@ define("resource/lang/en", [], {
     "NNN years": "NNN years",
     "NNN PPP years": "NNN PPP years",
     "Hide": "Hide",
+    "Compact": "Compact",
+    "Individual": "Individual",
     "GitHub repository": "GitHub repository"
 });
 define("resource/lang/ja", [], {
@@ -120,6 +122,8 @@ define("resource/lang/ja", [], {
     "NNN years": "NNN 年間",
     "NNN PPP years": "NNN PPP年間",
     "Hide": "非表示",
+    "Compact": "コンパクト",
+    "Individual": "個別",
     "GitHub repository": "GitHub リポジトリ"
 });
 define("script/locale", ["require", "exports", "resource/lang/en", "resource/lang/ja"], function (require, exports, en_json_1, ja_json_1) {

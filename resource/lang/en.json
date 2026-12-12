@@ -24,7 +24,7 @@
     "Approximate symbol": "Approximate symbol",
     "Range symbol": "Range symbol",
     "Or symbol": "Or symbol",
-    "Show cursor": "Show cursor",
+    "Cursor": "Cursor",
     "Horizontal rules": "Horizontal rules",
     "Complex Number": "Complex Number",
     "Unit": "Unit",
@@ -40,5 +40,7 @@
     "NNN years": "NNN years",
     "NNN PPP years": "NNN PPP years",
     "Hide": "Hide",
+    "Compact": "Compact",
+    "Individual": "Individual",
     "GitHub repository": "GitHub repository"
 }

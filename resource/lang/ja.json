@@ -24,7 +24,7 @@
     "Approximate symbol": "近似記号",
     "Range symbol": "範囲記号",
     "Or symbol": "OR記号",
-    "Show cursor": "カーソルを表示",
+    "Cursor": "カーソル",
     "Horizontal rules": "横罫",
     "Complex Number": "複素数",
     "Unit": "単位",
@@ -40,5 +40,7 @@
     "NNN years": "NNN 年間",
     "NNN PPP years": "NNN PPP年間",
     "Hide": "非表示",
+    "Compact": "コンパクト",
+    "Individual": "個別",
     "GitHub repository": "GitHub リポジトリ"
 }

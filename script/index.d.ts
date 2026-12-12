@@ -42,6 +42,8 @@ declare module "script/locale" {
             "NNN years": string;
             "NNN PPP years": string;
             Hide: string;
+            Compact: string;
+            Individual: string;
             "GitHub repository": string;
         };
         ja: {
@@ -86,6 +88,8 @@ declare module "script/locale" {
             "NNN years": string;
             "NNN PPP years": string;
             Hide: string;
+            Compact: string;
+            Individual: string;
             "GitHub repository": string;
         };
     };
