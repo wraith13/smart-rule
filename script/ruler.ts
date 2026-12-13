@@ -24,7 +24,7 @@ export const setLaneWidth = (laneIndex: number, width: number): void =>
     }
 };
 export const isShowCursor = (): boolean =>
-    UI.SettingsPanel.showCursorCheckbox.checked;
+    "none" !== UI.SettingsPanel.cursorSelect.value;
 export const renderer = (model: Type.Model, view: Type.View, dirty: Set<string>, timeLimit?: number, options?: Type.RenderingOptions) =>
 {
     if (0 < dirty.size)

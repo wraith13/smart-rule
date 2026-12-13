@@ -1,6 +1,7 @@
 import * as UI from "./ui";
 import config from "@resource/config.json";
-export const isShowCursor = (): boolean => UI.SettingsPanel.showCursorCheckbox.checked;
+export const getCursor = () =>
+    UI.SettingsPanel.cursorSelect.value;
 // export const getLanguage = (): string => UI.SettingsPanel.languageSelect.value;
 export const getTheme = (): string => UI.SettingsPanel.themeSelect.value;
 export const getThreeDigitSeparator = (): "none" | "custom" | "thin-space" =>
@@ -28,7 +29,7 @@ export const getAllSettings = () => // URL パラメーターで使うので短�
     a: getApproximateSymbol(),
     r: getRangeSymbol(),
     o: getOrSymbol(),
-    c: isShowCursor(),
+    c: getCursor(),
 });
 export const applySettings = (settings: ReturnType<typeof getAllSettings>) =>
 {
@@ -41,5 +42,5 @@ export const applySettings = (settings: ReturnType<typeof getAllSettings>) =>
     UI.SettingsPanel.approximateSymbolSelect.value = settings.a ?? "tilde";
     UI.SettingsPanel.rangeSymbolSelect.value = settings.r ?? "ellipsis";
     UI.SettingsPanel.orSymbolSelect.value = settings.o ?? "union";
-    UI.SettingsPanel.showCursorCheckbox.checked = settings.c;
+    UI.SettingsPanel.cursorSelect.value = settings.c;
 };

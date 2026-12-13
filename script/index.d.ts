@@ -26,7 +26,7 @@ declare module "script/locale" {
             "Approximate symbol": string;
             "Range symbol": string;
             "Or symbol": string;
-            "Show cursor": string;
+            Cursor: string;
             "Horizontal rules": string;
             "Complex Number": string;
             Unit: string;
@@ -72,7 +72,7 @@ declare module "script/locale" {
             "Approximate symbol": string;
             "Range symbol": string;
             "Or symbol": string;
-            "Show cursor": string;
+            Cursor: string;
             "Horizontal rules": string;
             "Complex Number": string;
             Unit: string;
@@ -289,7 +289,7 @@ declare module "script/ui" {
         const approximateSymbolSelect: HTMLSelectElement;
         const rangeSymbolSelect: HTMLSelectElement;
         const orSymbolSelect: HTMLSelectElement;
-        const showCursorCheckbox: HTMLInputElement;
+        const cursorSelect: HTMLSelectElement;
         const horizontalRulesSelect: HTMLSelectElement;
     }
     export namespace ControlPanel {
@@ -317,7 +317,7 @@ declare module "script/ui" {
 }
 declare module "script/settings" {
     import config from "resource/config";
-    export const isShowCursor: () => boolean;
+    export const getCursor: () => string;
     export const getTheme: () => string;
     export const getThreeDigitSeparator: () => "none" | "custom" | "thin-space";
     export const getExponentFormat: () => "e" | "x10";
@@ -336,7 +336,7 @@ declare module "script/settings" {
         a: "approximately-equal" | "tilde" | "nearly-equal";
         r: "ellipsis" | "en-dash" | "wave-dash" | "word";
         o: "word" | "union" | "ascii";
-        c: boolean;
+        c: string;
     };
     export const applySettings: (settings: ReturnType<typeof getAllSettings>) => void;
 }

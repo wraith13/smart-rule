@@ -60,7 +60,7 @@ define("resource/lang/en", [], {
     "Approximate symbol": "Approximate symbol",
     "Range symbol": "Range symbol",
     "Or symbol": "Or symbol",
-    "Show cursor": "Show cursor",
+    "Cursor": "Cursor",
     "Horizontal rules": "Horizontal rules",
     "Complex Number": "Complex Number",
     "Unit": "Unit",
@@ -106,7 +106,7 @@ define("resource/lang/ja", [], {
     "Approximate symbol": "近似記号",
     "Range symbol": "範囲記号",
     "Or symbol": "OR記号",
-    "Show cursor": "カーソルを表示",
+    "Cursor": "カーソル",
     "Horizontal rules": "横罫",
     "Complex Number": "複素数",
     "Unit": "単位",
@@ -592,7 +592,7 @@ define("script/ui", ["require", "exports", "script/locale", "script/html", "scri
         SettingsPanel.approximateSymbolSelect = HTML.getElementById("select", "approximate-symbol-select");
         SettingsPanel.rangeSymbolSelect = HTML.getElementById("select", "range-symbol-select");
         SettingsPanel.orSymbolSelect = HTML.getElementById("select", "or-symbol-select");
-        SettingsPanel.showCursorCheckbox = HTML.getElementById("input", "show-cursor-checkbox");
+        SettingsPanel.cursorSelect = HTML.getElementById("select", "cursor-select");
         SettingsPanel.horizontalRulesSelect = HTML.getElementById("select", "horizontal-rules-select");
     })(SettingsPanel || (exports.SettingsPanel = SettingsPanel = {}));
     var ControlPanel;
@@ -932,10 +932,10 @@ define("resource/config", [], {
 define("script/settings", ["require", "exports", "script/ui"], function (require, exports, UI) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.applySettings = exports.getAllSettings = exports.getOrSymbol = exports.getRangeSymbol = exports.getApproximateSymbol = exports.getApproximateInfinitySmallAsZero = exports.getExponentMultipleOfThree = exports.getExponentFormat = exports.getThreeDigitSeparator = exports.getTheme = exports.isShowCursor = void 0;
+    exports.applySettings = exports.getAllSettings = exports.getOrSymbol = exports.getRangeSymbol = exports.getApproximateSymbol = exports.getApproximateInfinitySmallAsZero = exports.getExponentMultipleOfThree = exports.getExponentFormat = exports.getThreeDigitSeparator = exports.getTheme = exports.getCursor = void 0;
     UI = __importStar(UI);
-    const isShowCursor = () => UI.SettingsPanel.showCursorCheckbox.checked;
-    exports.isShowCursor = isShowCursor;
+    const getCursor = () => UI.SettingsPanel.cursorSelect.value;
+    exports.getCursor = getCursor;
     // export const getLanguage = (): string => UI.SettingsPanel.languageSelect.value;
     const getTheme = () => UI.SettingsPanel.themeSelect.value;
     exports.getTheme = getTheme;
@@ -964,7 +964,7 @@ define("script/settings", ["require", "exports", "script/ui"], function (require
         a: (0, exports.getApproximateSymbol)(),
         r: (0, exports.getRangeSymbol)(),
         o: (0, exports.getOrSymbol)(),
-        c: (0, exports.isShowCursor)(),
+        c: (0, exports.getCursor)(),
     });
     exports.getAllSettings = getAllSettings;
     const applySettings = (settings) => {
@@ -978,7 +978,7 @@ define("script/settings", ["require", "exports", "script/ui"], function (require
         UI.SettingsPanel.approximateSymbolSelect.value = (_e = settings.a) !== null && _e !== void 0 ? _e : "tilde";
         UI.SettingsPanel.rangeSymbolSelect.value = (_f = settings.r) !== null && _f !== void 0 ? _f : "ellipsis";
         UI.SettingsPanel.orSymbolSelect.value = (_g = settings.o) !== null && _g !== void 0 ? _g : "union";
-        UI.SettingsPanel.showCursorCheckbox.checked = settings.c;
+        UI.SettingsPanel.cursorSelect.value = settings.c;
     };
     exports.applySettings = applySettings;
 });
@@ -10319,7 +10319,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         }
     };
     exports.setLaneWidth = setLaneWidth;
-    const isShowCursor = () => UI.SettingsPanel.showCursorCheckbox.checked;
+    const isShowCursor = () => "none" !== UI.SettingsPanel.cursorSelect.value;
     exports.isShowCursor = isShowCursor;
     const renderer = (model, view, dirty, timeLimit, options) => {
         if (0 < dirty.size) {
@@ -12651,7 +12651,7 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
         UI.SettingsPanel.approximateSymbolSelect.addEventListener("change", () => Render.markDirty());
         UI.SettingsPanel.rangeSymbolSelect.addEventListener("change", () => Render.markDirty());
         UI.SettingsPanel.orSymbolSelect.addEventListener("change", () => Render.markDirty());
-        UI.SettingsPanel.showCursorCheckbox.addEventListener("change", () => Render.markDirty("CURSOR_GARBAGE_COLLECTOR", Render.RenderItemId.AllItems));
+        UI.SettingsPanel.cursorSelect.addEventListener("change", () => Render.markDirty("CURSOR_GARBAGE_COLLECTOR", Render.RenderItemId.AllItems));
         UI.SettingsPanel.horizontalRulesSelect.addEventListener("change", () => Render.markDirty("HORIZONTAL_RULES"));
         Command.updateViewModeRoundBar();
         Command.updateViewScaleRoundBar();
