@@ -1799,7 +1799,7 @@ declare module "script/ruler" {
     import * as Calculation from "script/calculation";
     export let scale: number;
     export let LaneWidths: number[];
-    export let isFoldedCursorLane: boolean;
+    export let isFoldedCursorLane_DELETEME: boolean;
     export const toggleFoldCursorLane: () => boolean;
     export const cursorLaneWidth: number;
     export const setLaneWidth: (laneIndex: number, width: number) => void;
@@ -1885,6 +1885,7 @@ declare module "script/ruler" {
     export const drawLaneUnitPopup: (_view: Type.View, popup: Type.LaneUnitPopup) => void;
     export const resize: () => void;
     export const getCursorLaneBezelWidth: () => number;
+    export const isFoldedCursorLane: () => boolean;
     export const getCursorLaneLength: () => number;
     export const getCursorLaneWidth: () => number;
     export const getRulerWidth: () => number;

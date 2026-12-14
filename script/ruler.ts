@@ -11,9 +11,9 @@ import * as Comparer from "./comparer";
 import config from "@resource/config.json";
 export let scale = 1.0;
 export let LaneWidths: number[] = [];
-export let isFoldedCursorLane = false;
+export let isFoldedCursorLane_DELETEME = false;
 export const toggleFoldCursorLane = () =>
-    isFoldedCursorLane = !isFoldedCursorLane;
+    isFoldedCursorLane_DELETEME = !isFoldedCursorLane_DELETEME;
 export const cursorLaneWidth = config.render.ruler.handleRadius *2;
 export const setLaneWidth = (laneIndex: number, width: number): void =>
 {
@@ -1668,8 +1668,8 @@ export const drawCursorHandle = (model: Type.Model, view: Type.View, cursorIndex
     const svg = UI.cursorLaneSvg;
     const color = getCursorColor(cursorIndex);
     const handleRadius = config.render.ruler.handleRadius;
-    const handleCenterX = ((isFoldedCursorLane ? 0: cursorIndex) *cursorLaneWidth) +handleRadius;
-    const handlePeakX = isFoldedCursorLane ? (handleCenterX -handleRadius +(cursorLaneWidth *((cursorIndex +1) /(model.cursor.length +1)))): handleCenterX;
+    const handleCenterX = ((isFoldedCursorLane() ? 0: cursorIndex) *cursorLaneWidth) +handleRadius;
+    const handlePeakX = isFoldedCursorLane() ? (handleCenterX -handleRadius +(cursorLaneWidth *((cursorIndex +1) /(model.cursor.length +1)))): handleCenterX;
     const properties = makeSureCursorProperties(cursorIndex);
     const events: SVG.Events =
     {
@@ -1944,7 +1944,7 @@ export const resize = () =>
     const laneIndex = Model.getAllLaneCount();
     UI.cursorLaneBezel.style.display = getCursorLaneBezelWidth() <= 0 ? "none": "block";
     UI.cursorLaneBezel.style.left = `${getLeftOfLane(laneIndex) +getCursorLaneWidth()}px`;
-    UI.cursorLaneBezel.classList.toggle("folded", isFoldedCursorLane);
+    UI.cursorLaneBezel.classList.toggle("folded", isFoldedCursorLane_DELETEME);
     const left = getLeftOfLane(laneIndex) + getCursorLaneWidth() +getCursorLaneBezelWidth();
     UI.rulerNewSlidePanel.style.left = `${left}px`;
     UI.rulerHelpPanel.style.left = `${UI.rulerNewSlidePanel.clientWidth +left}px`;
@@ -1974,6 +1974,8 @@ export const resize = () =>
 };
 export const getCursorLaneBezelWidth = (): number =>
     (Model.data.cursor.length <= 1 || ! isShowCursor()) ? 0: config.render.ruler.cursorLaneBezelWidth;
+export const isFoldedCursorLane = (): boolean =>
+    "individual" !== UI.SettingsPanel.cursorSelect.value;
 export const getCursorLaneLength = (): number =>
 {
     switch(UI.SettingsPanel.cursorSelect.value)
