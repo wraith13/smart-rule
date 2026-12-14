@@ -1976,11 +1976,11 @@ export const getCursorLaneBezelWidth = (): number =>
     (Model.data.cursor.length <= 1 || ! isShowCursor()) ? 0: config.render.ruler.cursorLaneBezelWidth;
 export const getCursorLaneLength = (): number =>
 {
-    switch(true)
+    switch(UI.SettingsPanel.cursorSelect.value)
     {
-    case ! isShowCursor():
+    case "none":
         return 0;
-    case isFoldedCursorLane:
+    case "compact":
         return 1;
     default:
         return Model.data.cursor.length;

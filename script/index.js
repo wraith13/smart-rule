@@ -11776,10 +11776,10 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
     const getCursorLaneBezelWidth = () => (Model.data.cursor.length <= 1 || !(0, exports.isShowCursor)()) ? 0 : config_json_6.default.render.ruler.cursorLaneBezelWidth;
     exports.getCursorLaneBezelWidth = getCursorLaneBezelWidth;
     const getCursorLaneLength = () => {
-        switch (true) {
-            case !(0, exports.isShowCursor)():
+        switch (UI.SettingsPanel.cursorSelect.value) {
+            case "none":
                 return 0;
-            case exports.isFoldedCursorLane:
+            case "compact":
                 return 1;
             default:
                 return Model.data.cursor.length;
