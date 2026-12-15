@@ -42,7 +42,6 @@ export const rulerSvg = SVG.getElementById("svg", "ruler-svg");
 export const cursorLaneSvg = SVG.getElementById("svg", "cursor-lane-svg");
 export const gridView = HTML.getElementById("div", "grid-view");
 export const graphView = HTML.getElementById("div", "graph-view");
-export const cursorLaneBezel = HTML.getElementById("button", "cursor-lane-bezel");
 export const rulerNewSlidePanel = HTML.getElementById("div", "ruler-new-slide-panel");
 export const addSlideButton = HTML.getElementById("button", "add-slide-button");
 export const addInvertedSlideButton = HTML.getElementById("button", "add-inverted-slide-button");

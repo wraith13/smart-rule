@@ -8,7 +8,7 @@ import * as Theme from "./theme";
 import * as Model from "./model";
 import * as View from "./view";
 import * as Render from "./render";
-import * as Ruler from "./ruler";
+// import * as Ruler from "./ruler";
 import config from "@resource/config.json";
 export const addSlide = (laneSeed: Type.LaneBase) =>
 {
@@ -31,11 +31,6 @@ export const addLane = (laneSeed: Type.LaneBase) =>
 export const addCursor = () =>
 {
     Model.addCursor();
-    Render.markDirty(Render.RenderItemId.Size);
-};
-export const toggleFoldCursorLane = () =>
-{
-    Ruler.toggleFoldCursorLane();
     Render.markDirty(Render.RenderItemId.Size);
 };
 export const addDigitLane = (digitTable: Model.DigitTableKey) =>

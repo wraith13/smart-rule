@@ -11,9 +11,6 @@ import * as Comparer from "./comparer";
 import config from "@resource/config.json";
 export let scale = 1.0;
 export let LaneWidths: number[] = [];
-export let isFoldedCursorLane_DELETEME = false;
-export const toggleFoldCursorLane = () =>
-    isFoldedCursorLane_DELETEME = !isFoldedCursorLane_DELETEME;
 export const cursorLaneWidth = config.render.ruler.handleRadius *2;
 export const setLaneWidth = (laneIndex: number, width: number): void =>
 {
@@ -1942,9 +1939,6 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
 export const resize = () =>
 {
     const laneIndex = Model.getAllLaneCount();
-    UI.cursorLaneBezel.style.display = getCursorLaneBezelWidth() <= 0 ? "none": "block";
-    UI.cursorLaneBezel.style.left = `${getLeftOfLane(laneIndex) +getCursorLaneWidth()}px`;
-    UI.cursorLaneBezel.classList.toggle("folded", isFoldedCursorLane_DELETEME);
     const left = getLeftOfLane(laneIndex) + getCursorLaneWidth() +getCursorLaneBezelWidth();
     UI.rulerNewSlidePanel.style.left = `${left}px`;
     UI.rulerHelpPanel.style.left = `${UI.rulerNewSlidePanel.clientWidth +left}px`;

@@ -226,7 +226,6 @@ declare module "script/ui" {
     export const cursorLaneSvg: SVGSVGElement;
     export const gridView: HTMLDivElement;
     export const graphView: HTMLDivElement;
-    export const cursorLaneBezel: HTMLButtonElement;
     export const rulerNewSlidePanel: HTMLDivElement;
     export const addSlideButton: HTMLButtonElement;
     export const addInvertedSlideButton: HTMLButtonElement;
@@ -1799,8 +1798,6 @@ declare module "script/ruler" {
     import * as Calculation from "script/calculation";
     export let scale: number;
     export let LaneWidths: number[];
-    export let isFoldedCursorLane_DELETEME: boolean;
-    export const toggleFoldCursorLane: () => boolean;
     export const cursorLaneWidth: number;
     export const setLaneWidth: (laneIndex: number, width: number) => void;
     export const isShowCursor: () => boolean;
@@ -2187,7 +2184,6 @@ declare module "script/command" {
     export const addSlide: (laneSeed: Type.LaneBase) => void;
     export const addLane: (laneSeed: Type.LaneBase) => void;
     export const addCursor: () => void;
-    export const toggleFoldCursorLane: () => void;
     export const addDigitLane: (digitTable: Model.DigitTableKey) => void;
     export const addSiDigitLane: () => void;
     export const addEnDigitLane: () => void;
