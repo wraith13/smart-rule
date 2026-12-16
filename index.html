@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Tue Dec 15 2026 01:35:11 GMT+0900 (日本標準時)
+    build at: Tue Dec 15 2026 23:14:04 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -687,8 +687,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Tue Dec 15 2026 01:35:11 GMT+0900 (日本標準時)",
-    tick: 1797266111661
+    at: "Tue Dec 15 2026 23:14:04 GMT+0900 (日本標準時)",
+    tick: 1797344044709
 };
 const evilCommonjsConfig = {
     "log": {
@@ -12992,7 +12992,10 @@ define("script/command", ["require", "exports", "script/locale", "script/url", "
     exports.addLane = addLane;
     const addCursor = () => {
         Model.addCursor();
-        Render.markDirty(Render.RenderItemId.Size);
+        if ("none" === UI.SettingsPanel.cursorSelect.value) {
+            UI.SettingsPanel.cursorSelect.value = "individual";
+        }
+        Render.markDirty("CURSOR_GARBAGE_COLLECTOR", Render.RenderItemId.AllItems);
     };
     exports.addCursor = addCursor;
     const addDigitLane = (digitTable) => {

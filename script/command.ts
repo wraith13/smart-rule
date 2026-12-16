@@ -31,7 +31,11 @@ export const addLane = (laneSeed: Type.LaneBase) =>
 export const addCursor = () =>
 {
     Model.addCursor();
-    Render.markDirty(Render.RenderItemId.Size);
+    if ("none" === UI.SettingsPanel.cursorSelect.value)
+    {
+        UI.SettingsPanel.cursorSelect.value = "individual";
+    }
+    Render.markDirty("CURSOR_GARBAGE_COLLECTOR", Render.RenderItemId.AllItems);
 };
 export const addDigitLane = (digitTable: Model.DigitTableKey) =>
 {
