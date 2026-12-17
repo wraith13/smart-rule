@@ -1939,7 +1939,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
 export const resize = () =>
 {
     const laneIndex = Model.getAllLaneCount();
-    const left = getLeftOfLane(laneIndex) + getCursorLaneWidth() +getCursorLaneBezelWidth();
+    const left = getLeftOfLane(laneIndex) + getCursorLaneWidth();
     UI.rulerNewSlidePanel.style.left = `${left}px`;
     UI.rulerHelpPanel.style.left = `${UI.rulerNewSlidePanel.clientWidth +left}px`;
     const width = Math.min(document.body.clientWidth, getRulerWidth() -Model.data.offset.x);
@@ -1966,7 +1966,6 @@ export const resize = () =>
     Render.markDirty("HORIZONTAL_RULES");
     Render.markDirty("CURSOR_LANE");
 };
-export const getCursorLaneBezelWidth = (): number => 0;
 export const isFoldedCursorLane = (): boolean =>
     "individual" !== UI.SettingsPanel.cursorSelect.value;
 export const getCursorLaneLength = (): number =>
