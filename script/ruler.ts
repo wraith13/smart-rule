@@ -1966,8 +1966,7 @@ export const resize = () =>
     Render.markDirty("HORIZONTAL_RULES");
     Render.markDirty("CURSOR_LANE");
 };
-export const getCursorLaneBezelWidth = (): number =>
-    (Model.data.cursor.length <= 1 || ! isShowCursor()) ? 0: config.render.ruler.cursorLaneBezelWidth;
+export const getCursorLaneBezelWidth = (): number => 0;
 export const isFoldedCursorLane = (): boolean =>
     "individual" !== UI.SettingsPanel.cursorSelect.value;
 export const getCursorLaneLength = (): number =>

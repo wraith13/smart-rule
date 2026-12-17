@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Tue Dec 15 2026 23:14:04 GMT+0900 (日本標準時)
+    build at: Thu Dec 17 2026 00:46:07 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -687,8 +687,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Tue Dec 15 2026 23:14:04 GMT+0900 (日本標準時)",
-    tick: 1797344044709
+    at: "Thu Dec 17 2026 00:46:07 GMT+0900 (日本標準時)",
+    tick: 1797435967807
 };
 const evilCommonjsConfig = {
     "log": {
@@ -1870,7 +1870,6 @@ define("resource/config", [], {
             },
             "laneWidth": 210,
             "handleRadius": 24,
-            "cursorLaneBezelWidth": 24,
             "slideSeparator": {
                 "width": 1,
                 "color": {
@@ -12816,7 +12815,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         Render.markDirty("CURSOR_LANE");
     };
     exports.resize = resize;
-    const getCursorLaneBezelWidth = () => (Model.data.cursor.length <= 1 || !(0, exports.isShowCursor)()) ? 0 : config_json_6.default.render.ruler.cursorLaneBezelWidth;
+    const getCursorLaneBezelWidth = () => 0;
     exports.getCursorLaneBezelWidth = getCursorLaneBezelWidth;
     const isFoldedCursorLane = () => "individual" !== UI.SettingsPanel.cursorSelect.value;
     exports.isFoldedCursorLane = isFoldedCursorLane;

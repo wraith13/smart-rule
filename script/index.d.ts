@@ -2057,7 +2057,6 @@ declare module "script/json-eval-updater" {
                     };
                     laneWidth: number;
                     handleRadius: number;
-                    cursorLaneBezelWidth: number;
                     slideSeparator: {
                         width: number;
                         color: {
