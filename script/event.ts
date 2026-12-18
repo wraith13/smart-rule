@@ -224,7 +224,7 @@ export const initialize = () =>
                 verticalScroll(event, cursorDelta, Model.getRootSlide());
             }
             else
-            if (Environment.isApple() ? event.metaKey: event.ctrlKey)
+            if (event.shiftKey && (Environment.isApple() ? event.metaKey: event.ctrlKey))
             {
                 event.preventDefault();
                 zoom(event.deltaY * config.view.zoomRate, event);
