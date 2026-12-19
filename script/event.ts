@@ -212,46 +212,48 @@ export const initialize = () =>
         "wheel",
         event =>
         {
-
-            if (Environment.isApple() ? (event.metaKey && event.ctrlKey): (event.ctrlKey && event.altKey))
+            if (event.shiftKey)
             {
-                event.preventDefault();
-                const { slide, lane } = Model.getRootSlideAndRootLane();
-                const cursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
-                updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition -(-event.deltaY +verticalSnapDelta)));
-                const newCursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
-                const cursorDelta = newCursorPosition -cursorPosition;
-                verticalScroll(event, cursorDelta, Model.getRootSlide());
-            }
-            else
-            if (event.shiftKey && (Environment.isApple() ? event.metaKey: event.ctrlKey))
-            {
-                event.preventDefault();
-                zoom(event.deltaY * config.view.zoomRate, event);
-            }
-            else
-            if (Environment.isApple() ? event.ctrlKey: event.altKey)
-            {
-                event.preventDefault();
-                const { slide, lane } = Model.getRootSlideAndRootLane();
-                const cursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
-                updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition -(event.deltaY +verticalSnapDelta)));
-            }
-            else
-            {
-                verticalScroll
-                (
-                    event,
-                    event.deltaY,
-                    Model.getSlideFromLane
+                if (Environment.isApple() ? (event.metaKey && event.ctrlKey): (event.ctrlKey && event.altKey))
+                {
+                    event.preventDefault();
+                    const { slide, lane } = Model.getRootSlideAndRootLane();
+                    const cursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
+                    updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition -(-event.deltaY +verticalSnapDelta)));
+                    const newCursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
+                    const cursorDelta = newCursorPosition -cursorPosition;
+                    verticalScroll(event, cursorDelta, Model.getRootSlide());
+                }
+                else
+                if (Environment.isApple() ? event.metaKey: event.ctrlKey)
+                {
+                    event.preventDefault();
+                    zoom(event.deltaY * config.view.zoomRate, event);
+                }
+                else
+                if (Environment.isApple() ? event.ctrlKey: event.altKey)
+                {
+                    event.preventDefault();
+                    const { slide, lane } = Model.getRootSlideAndRootLane();
+                    const cursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
+                    updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition -(event.deltaY +verticalSnapDelta)));
+                }
+                else
+                {
+                    verticalScroll
                     (
-                        Model.getLane
+                        event,
+                        event.deltaY,
+                        Model.getSlideFromLane
                         (
-                            Ruler.getLaneIndexFromPosition(event.clientX +Model.data.offset.x) ?? 0
+                            Model.getLane
+                            (
+                                Ruler.getLaneIndexFromPosition(event.clientX +Model.data.offset.x) ?? 0
+                            )
                         )
-                    )
-                );
-                horizontalScroll(event, event.deltaX);
+                    );
+                    horizontalScroll(event, event.deltaX);
+                }
             }
         },
         {
