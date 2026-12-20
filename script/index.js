@@ -12412,7 +12412,7 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
             passive: false,
         });
         window.addEventListener("keydown", event => {
-            if (Environment.isApple() ? event.metaKey : event.ctrlKey) {
+            if (event.shiftKey && (Environment.isApple() ? event.metaKey : event.ctrlKey)) {
                 switch (event.key) {
                     case "+":
                     case ";":

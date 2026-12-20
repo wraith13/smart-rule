@@ -265,7 +265,7 @@ export const initialize = () =>
         "keydown",
         event =>
         {
-            if (Environment.isApple() ? event.metaKey : event.ctrlKey)
+            if (event.shiftKey && (Environment.isApple() ? event.metaKey : event.ctrlKey))
             {
                 switch(event.key)
                 {
