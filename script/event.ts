@@ -223,15 +223,15 @@ export const initialize = () =>
                 verticalScroll(event, cursorDelta, Model.getRootSlide());
             }
             else
-            if (Environment.isApple() ? event.metaKey: event.ctrlKey)
+            if (event.shiftKey && (Environment.isApple() ? event.metaKey: event.ctrlKey))
             {
                 event.preventDefault();
                 zoom(event.deltaY * config.view.zoomRate, event);
             }
             else
-            if (event.shiftKey && (Environment.isApple() ? event.ctrlKey: event.altKey))
+            if (Environment.isApple() ? event.ctrlKey: event.altKey)
             {
-                event.preventDefault();
+                // event.preventDefault();
                 const { slide, lane } = Model.getRootSlideAndRootLane();
                 const cursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
                 updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition -(event.deltaY +verticalSnapDelta)));

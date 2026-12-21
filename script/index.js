@@ -12392,12 +12392,12 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
                 const cursorDelta = newCursorPosition - cursorPosition;
                 (0, exports.verticalScroll)(event, cursorDelta, Model.getRootSlide());
             }
-            else if (Environment.isApple() ? event.metaKey : event.ctrlKey) {
+            else if (event.shiftKey && (Environment.isApple() ? event.metaKey : event.ctrlKey)) {
                 event.preventDefault();
                 (0, exports.zoom)(event.deltaY * config_json_9.default.view.zoomRate, event);
             }
-            else if (event.shiftKey && (Environment.isApple() ? event.ctrlKey : event.altKey)) {
-                event.preventDefault();
+            else if (Environment.isApple() ? event.ctrlKey : event.altKey) {
+                // event.preventDefault();
                 const { slide, lane } = Model.getRootSlideAndRootLane();
                 const cursorPosition = (_c = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data)) !== null && _c !== void 0 ? _c : 0;
                 updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition - (event.deltaY + verticalSnapDelta)));
