@@ -43,7 +43,7 @@ for (const key of Object.keys(global) as (keyof typeof global)[])
 {
     (window as any)[key] = global[key];
 }
-Type;
+// Type;
 Url.initialize();
 Time.initialize();
 UI.initialize();

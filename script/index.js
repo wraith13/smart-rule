@@ -12397,7 +12397,7 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
                 (0, exports.zoom)(event.deltaY * config_json_9.default.view.zoomRate, event);
             }
             else if (Environment.isApple() ? event.ctrlKey : event.altKey) {
-                // event.preventDefault();
+                // event.preventDefault(); トラックパッドでのピンチ操作時、ユーザーが CTRL キーを押下してなくても、イベント処理上、event.ctrlKey が true になるため、preventDefault() を呼び出すと、ブラウザ標準のズーム動作が阻害される。 / EN: When using a trackpad pinch gesture, even if the user does not press the CTRL key, event.ctrlKey becomes true in the event processing, so calling preventDefault() will interfere with the browser's standard zoom behavior.
                 const { slide, lane } = Model.getRootSlideAndRootLane();
                 const cursorPosition = (_c = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data)) !== null && _c !== void 0 ? _c : 0;
                 updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition - (event.deltaY + verticalSnapDelta)));
@@ -12694,7 +12694,7 @@ define("script/index", ["require", "exports", "script/locale", "script/url", "sc
     for (const key of Object.keys(global)) {
         window[key] = global[key];
     }
-    Type;
+    // Type;
     Url.initialize();
     Time.initialize();
     UI.initialize();

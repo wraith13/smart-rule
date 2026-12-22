@@ -231,7 +231,7 @@ export const initialize = () =>
             else
             if (Environment.isApple() ? event.ctrlKey: event.altKey)
             {
-                // event.preventDefault();
+                // event.preventDefault(); トラックパッドでのピンチ操作時、ユーザーが CTRL キーを押下してなくても、イベント処理上、event.ctrlKey が true になるため、preventDefault() を呼び出すと、ブラウザ標準のズーム動作が阻害される。 / EN: When using a trackpad pinch gesture, even if the user does not press the CTRL key, event.ctrlKey becomes true in the event processing, so calling preventDefault() will interfere with the browser's standard zoom behavior.
                 const { slide, lane } = Model.getRootSlideAndRootLane();
                 const cursorPosition = Model.getPositionAt(slide, lane, Model.data.cursor[0], View.data) ?? 0;
                 updateVerticalSnapDelta(Ruler.slideCursor(Model.data, View.data, 0, event, cursorPosition -(event.deltaY +verticalSnapDelta)));
