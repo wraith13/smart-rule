@@ -11685,7 +11685,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         const unitlist = Model.getUnitList(lane).sort(Comparer.make(i => i.value));
         console.log(`🦋 drawLaneUnitPopup: laneIndex=${laneIndex}, unitlist=${JSON.stringify(unitlist)}`);
         // const unitPopupBackground =
-        SVG.makeSure(UI.cursorLaneSvg, {
+        SVG.makeSure(UI.rulerSvg, {
             tag: "rect",
             class: "lane-unit-popup-background popup",
             "data-lane-index": laneIndex,
@@ -11701,7 +11701,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             }
         });
         for (const [index, unit] of unitlist.entries()) {
-            const unitLabel = SVG.makeSure(UI.cursorLaneSvg, {
+            const unitLabel = SVG.makeSure(UI.rulerSvg, {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
                 "data-lane-index": laneIndex,
@@ -11720,7 +11720,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 }
             });
             (0, exports.drawLeveledText)(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
-            const unitValueLabel = SVG.makeSure(UI.cursorLaneSvg, {
+            const unitValueLabel = SVG.makeSure(UI.rulerSvg, {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
                 "data-lane-index": laneIndex,

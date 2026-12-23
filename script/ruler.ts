@@ -1861,7 +1861,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
     // const unitPopupBackground =
     SVG.makeSure
     (
-        UI.cursorLaneSvg,
+        UI.rulerSvg,
         {
             tag: "rect",
             class: "lane-unit-popup-background popup",
@@ -1883,7 +1883,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
     {
         const unitLabel = SVG.makeSure
         (
-            UI.cursorLaneSvg,
+            UI.rulerSvg,
             {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
@@ -1909,7 +1909,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
         drawLeveledText(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
         const unitValueLabel = SVG.makeSure
         (
-            UI.cursorLaneSvg,
+            UI.rulerSvg,
             {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
