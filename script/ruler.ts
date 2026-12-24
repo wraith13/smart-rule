@@ -1828,6 +1828,10 @@ export const drawPopup = (view: Type.View, popup: Type.ViewPopup | null = null):
         {
             drawPopup(view, view.popup);
         }
+        else
+        {
+            UI.popupSvg.innerHTML = "";
+        }
     }
     else
     {

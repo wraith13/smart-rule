@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Fri Dec 25 2026 00:10:27 GMT+0900 (日本標準時)
+    build at: Fri Dec 25 2026 06:43:34 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -692,8 +692,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Fri Dec 25 2026 00:10:27 GMT+0900 (日本標準時)",
-    tick: 1798125027078
+    at: "Fri Dec 25 2026 06:43:34 GMT+0900 (日本標準時)",
+    tick: 1798148614700
 };
 const evilCommonjsConfig = {
     "log": {
@@ -12711,6 +12711,9 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             if (null !== view.popup) {
                 (0, exports.drawPopup)(view, view.popup);
             }
+            else {
+                UI.popupSvg.innerHTML = "";
+            }
         }
         else {
             switch (popup.popupType) {
@@ -13604,6 +13607,10 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
             //}
         }, {
             passive: false,
+        });
+        UI.popupSvg.addEventListener("click", _event => {
+            // event.preventDefault();
+            Render.clearPopup();
         });
         UI.ControlPanel.viewModeButton.addEventListener("click", event => {
             event.preventDefault();

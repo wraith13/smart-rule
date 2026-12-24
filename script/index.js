@@ -11656,6 +11656,9 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             if (null !== view.popup) {
                 (0, exports.drawPopup)(view, view.popup);
             }
+            else {
+                UI.popupSvg.innerHTML = "";
+            }
         }
         else {
             switch (popup.popupType) {
@@ -12549,6 +12552,10 @@ define("script/event", ["require", "exports", "script/url", "script/type", "scri
             //}
         }, {
             passive: false,
+        });
+        UI.popupSvg.addEventListener("click", _event => {
+            // event.preventDefault();
+            Render.clearPopup();
         });
         UI.ControlPanel.viewModeButton.addEventListener("click", event => {
             event.preventDefault();

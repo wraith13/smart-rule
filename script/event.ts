@@ -451,6 +451,15 @@ export const initialize = () =>
             passive: false,
         }
     );
+    UI.popupSvg.addEventListener
+    (
+        "click",
+        _event =>
+        {
+            // event.preventDefault();
+            Render.clearPopup();
+        }
+    );
     UI.ControlPanel.viewModeButton.addEventListener
     (
         "click",
