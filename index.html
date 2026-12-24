@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Wed Dec 23 2026 04:43:54 GMT+0900 (日本標準時)
+    build at: Thu Dec 24 2026 10:41:32 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -88,7 +88,7 @@ svg text:not(.proportional-font)
 {
     font-family: "NumberFont", "Monaspace Neon", "Cascadia Code", Menlo, Monaco, "Consolas", "Liberation Mono", "Courier New", monospace;
 }
-html, body, .view, .wallpaper
+html, body, .view, .wallpaper #popup-svg
 {
     width: 100%;
     min-width: 100vw;
@@ -610,6 +610,7 @@ button:focus
                 <li><a href="https://github.com/wraith13/smart-rule/" target="_blank" rel="noopener noreferrer"><span data-lang-key="GitHub repository"></span></a></li>
         </div>
         <svg id="cursor-lane-svg" class="screen" pointer-events="none"></svg>
+        <svg id="popup-svg" class="screen"></svg>
     </div>
     <div id="grid-view" class="view">GRID VIEW</div>
     <div id="graph-view" class="view">GRAPH VIEW</div>
@@ -687,8 +688,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Wed Dec 23 2026 04:43:54 GMT+0900 (日本標準時)",
-    tick: 1797968634434
+    at: "Thu Dec 24 2026 10:41:32 GMT+0900 (日本標準時)",
+    tick: 1798076492004
 };
 const evilCommonjsConfig = {
     "log": {
@@ -1536,7 +1537,7 @@ define("script/svg", ["require", "exports", "script/element"], function (require
 define("script/ui", ["require", "exports", "script/locale", "script/html", "script/svg"], function (require, exports, Locale, HTML, SVG) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.initialize = exports.updateLanguage = exports.ToastPanel = exports.ControlPanel = exports.SettingsPanel = exports.SavePanel = exports.rulerHelpPanel = exports.addHistoryLaneButton = exports.addEmwEnergyLaneButton = exports.addEmwFrequencyLaneButton = exports.addEmwWavelengthLaneButton = exports.addSoundFrequencyLaneButton = exports.addCountingLaneButton = exports.addTemperatureLaneButton = exports.addEnergyLaneButton = exports.addSpeedLaneButton = exports.addTimeLaneButton = exports.addMassLaneButton = exports.addVolumeLaneButton = exports.addAreaLaneButton = exports.addSizeLaneButton = exports.addPrimeDecompositionLaneButton = exports.addPrimeNumbersLaneButton = exports.addArccotangentLaneButton = exports.addArccosecantLaneButton = exports.addArcsecantLaneButton = exports.addArctangentLaneButton = exports.addArccosineLaneButton = exports.addArcsineLaneButton = exports.addCotangentLaneButton = exports.addCosecantLaneButton = exports.addSecantLaneButton = exports.addTangentLaneButton = exports.addCosineLaneButton = exports.addSineLaneButton = exports.addLogarithmic10LaneButton = exports.addLogarithmic2LaneButton = exports.addLogarithmicLaneButton = exports.addExponential10LaneButton = exports.addExponential2LaneButton = exports.addExponentialLaneButton = exports.addCubeRootLaneButton = exports.addSquareRootLaneButton = exports.addCubedLaneButton = exports.addSquaredLaneButton = exports.addJaDigitLaneButton = exports.addEnDigitLaneButton = exports.addSiDigitLaneButton = exports.addCursorButton = exports.addInvertedSlideButton = exports.addSlideButton = exports.rulerNewSlidePanel = exports.graphView = exports.gridView = exports.cursorLaneSvg = exports.rulerSvg = exports.rulerView = exports.viewList = exports.updateRoundBar = exports.setAriaHidden = void 0;
+    exports.initialize = exports.updateLanguage = exports.ToastPanel = exports.ControlPanel = exports.SettingsPanel = exports.SavePanel = exports.rulerHelpPanel = exports.addHistoryLaneButton = exports.addEmwEnergyLaneButton = exports.addEmwFrequencyLaneButton = exports.addEmwWavelengthLaneButton = exports.addSoundFrequencyLaneButton = exports.addCountingLaneButton = exports.addTemperatureLaneButton = exports.addEnergyLaneButton = exports.addSpeedLaneButton = exports.addTimeLaneButton = exports.addMassLaneButton = exports.addVolumeLaneButton = exports.addAreaLaneButton = exports.addSizeLaneButton = exports.addPrimeDecompositionLaneButton = exports.addPrimeNumbersLaneButton = exports.addArccotangentLaneButton = exports.addArccosecantLaneButton = exports.addArcsecantLaneButton = exports.addArctangentLaneButton = exports.addArccosineLaneButton = exports.addArcsineLaneButton = exports.addCotangentLaneButton = exports.addCosecantLaneButton = exports.addSecantLaneButton = exports.addTangentLaneButton = exports.addCosineLaneButton = exports.addSineLaneButton = exports.addLogarithmic10LaneButton = exports.addLogarithmic2LaneButton = exports.addLogarithmicLaneButton = exports.addExponential10LaneButton = exports.addExponential2LaneButton = exports.addExponentialLaneButton = exports.addCubeRootLaneButton = exports.addSquareRootLaneButton = exports.addCubedLaneButton = exports.addSquaredLaneButton = exports.addJaDigitLaneButton = exports.addEnDigitLaneButton = exports.addSiDigitLaneButton = exports.addCursorButton = exports.addInvertedSlideButton = exports.addSlideButton = exports.rulerNewSlidePanel = exports.graphView = exports.gridView = exports.popupSvg = exports.cursorLaneSvg = exports.rulerSvg = exports.rulerView = exports.viewList = exports.updateRoundBar = exports.setAriaHidden = void 0;
     Locale = __importStar(Locale);
     HTML = __importStar(HTML);
     SVG = __importStar(SVG);
@@ -1574,6 +1575,7 @@ define("script/ui", ["require", "exports", "script/locale", "script/html", "scri
     exports.rulerView = HTML.getElementById("div", "ruler-view");
     exports.rulerSvg = SVG.getElementById("svg", "ruler-svg");
     exports.cursorLaneSvg = SVG.getElementById("svg", "cursor-lane-svg");
+    exports.popupSvg = SVG.getElementById("svg", "popup-svg");
     exports.gridView = HTML.getElementById("div", "grid-view");
     exports.graphView = HTML.getElementById("div", "graph-view");
     exports.rulerNewSlidePanel = HTML.getElementById("div", "ruler-new-slide-panel");
@@ -12735,7 +12737,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         const unitlist = Model.getUnitList(lane).sort(Comparer.make(i => i.value));
         console.log(`🦋 drawLaneUnitPopup: laneIndex=${laneIndex}, unitlist=${JSON.stringify(unitlist)}`);
         // const unitPopupBackground =
-        SVG.makeSure(UI.rulerSvg, {
+        SVG.makeSure(UI.popupSvg, {
             tag: "rect",
             class: "lane-unit-popup-background popup",
             "data-lane-index": laneIndex,
@@ -12751,7 +12753,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             }
         });
         for (const [index, unit] of unitlist.entries()) {
-            const unitLabel = SVG.makeSure(UI.rulerSvg, {
+            const unitLabel = SVG.makeSure(UI.popupSvg, {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
                 "data-lane-index": laneIndex,
@@ -12770,7 +12772,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 }
             });
             (0, exports.drawLeveledText)(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
-            const unitValueLabel = SVG.makeSure(UI.rulerSvg, {
+            const unitValueLabel = SVG.makeSure(UI.popupSvg, {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
                 "data-lane-index": laneIndex,

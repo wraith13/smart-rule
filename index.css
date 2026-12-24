@@ -24,7 +24,7 @@ svg text:not(.proportional-font)
 {
     font-family: "NumberFont", "Monaspace Neon", "Cascadia Code", Menlo, Monaco, "Consolas", "Liberation Mono", "Courier New", monospace;
 }
-html, body, .view, .wallpaper
+html, body, .view, .wallpaper #popup-svg
 {
     width: 100%;
     min-width: 100vw;

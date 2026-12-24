@@ -40,6 +40,7 @@ export const viewList = HTML.getElementById("div", "view-list");
 export const rulerView = HTML.getElementById("div", "ruler-view");
 export const rulerSvg = SVG.getElementById("svg", "ruler-svg");
 export const cursorLaneSvg = SVG.getElementById("svg", "cursor-lane-svg");
+export const popupSvg = SVG.getElementById("svg", "popup-svg");
 export const gridView = HTML.getElementById("div", "grid-view");
 export const graphView = HTML.getElementById("div", "graph-view");
 export const rulerNewSlidePanel = HTML.getElementById("div", "ruler-new-slide-panel");

@@ -224,6 +224,7 @@ declare module "script/ui" {
     export const rulerView: HTMLDivElement;
     export const rulerSvg: SVGSVGElement;
     export const cursorLaneSvg: SVGSVGElement;
+    export const popupSvg: SVGSVGElement;
     export const gridView: HTMLDivElement;
     export const graphView: HTMLDivElement;
     export const rulerNewSlidePanel: HTMLDivElement;
