@@ -1862,10 +1862,18 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
     const width = config.render.ruler.laneWidth;
     const unitlist = Model.getUnitList(lane).sort(Comparer.make(i => i.value));
     console.log(`🦋 drawLaneUnitPopup: laneIndex=${laneIndex}, unitlist=${JSON.stringify(unitlist)}`);
-    // const unitPopupBackground =
-    SVG.makeSure
+    const unitPopupGroup = SVG.makeSure
     (
         UI.popupSvg,
+        {
+            tag: "g",
+            class: "lane-unit-popup popup",
+            "data-lane-index": laneIndex,
+        }
+    );
+    SVG.makeSure
+    (
+        unitPopupGroup,
         {
             tag: "rect",
             class: "lane-unit-popup-background popup",
@@ -1885,9 +1893,36 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
     );
     for(const [index, unit] of unitlist.entries())
     {
+        const unitItemGroup = SVG.makeSure
+        (
+            unitPopupGroup,
+            {
+                tag: "g",
+                class: "lane-unit-popup-unit-group popup",
+                "data-lane-index": laneIndex,
+                "data-unit-index": index,
+            }
+        );
+        SVG.makeSure
+        (
+            unitItemGroup,
+            {
+                tag: "rect",
+                class: "lane-unit-popup-unit-background popup",
+                "data-lane-index": laneIndex,
+                "data-unit-index": index,
+                x: left + 8,
+                y: 36 + 20 * index,
+                rx: 8,
+                ry: 8,
+                width: width - 16 +90,
+                height: 20,
+                fill: Theme.resolve(config.render.ruler.laneLabelBackgroundColor),
+            }
+        );
         const unitLabel = SVG.makeSure
         (
-            UI.popupSvg,
+            unitItemGroup,
             {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
@@ -1913,7 +1948,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
         drawLeveledText(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
         const unitValueLabel = SVG.makeSure
         (
-            UI.popupSvg,
+            unitItemGroup,
             {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",

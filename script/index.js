@@ -11688,8 +11688,12 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
         const width = config_json_6.default.render.ruler.laneWidth;
         const unitlist = Model.getUnitList(lane).sort(Comparer.make(i => i.value));
         console.log(`🦋 drawLaneUnitPopup: laneIndex=${laneIndex}, unitlist=${JSON.stringify(unitlist)}`);
-        // const unitPopupBackground =
-        SVG.makeSure(UI.popupSvg, {
+        const unitPopupGroup = SVG.makeSure(UI.popupSvg, {
+            tag: "g",
+            class: "lane-unit-popup popup",
+            "data-lane-index": laneIndex,
+        });
+        SVG.makeSure(unitPopupGroup, {
             tag: "rect",
             class: "lane-unit-popup-background popup",
             "data-lane-index": laneIndex,
@@ -11705,7 +11709,26 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             }
         });
         for (const [index, unit] of unitlist.entries()) {
-            const unitLabel = SVG.makeSure(UI.popupSvg, {
+            const unitItemGroup = SVG.makeSure(unitPopupGroup, {
+                tag: "g",
+                class: "lane-unit-popup-unit-group popup",
+                "data-lane-index": laneIndex,
+                "data-unit-index": index,
+            });
+            SVG.makeSure(unitItemGroup, {
+                tag: "rect",
+                class: "lane-unit-popup-unit-background popup",
+                "data-lane-index": laneIndex,
+                "data-unit-index": index,
+                x: left + 8,
+                y: 36 + 20 * index,
+                rx: 8,
+                ry: 8,
+                width: width - 16 + 90,
+                height: 20,
+                fill: Theme.resolve(config_json_6.default.render.ruler.laneLabelBackgroundColor),
+            });
+            const unitLabel = SVG.makeSure(unitItemGroup, {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
                 "data-lane-index": laneIndex,
@@ -11724,7 +11747,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 }
             });
             (0, exports.drawLeveledText)(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
-            const unitValueLabel = SVG.makeSure(UI.popupSvg, {
+            const unitValueLabel = SVG.makeSure(unitItemGroup, {
                 tag: "text",
                 class: "lane-unit-popup-unit-label popup",
                 "data-lane-index": laneIndex,
