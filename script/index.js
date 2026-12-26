@@ -11714,8 +11714,19 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 class: "lane-unit-popup-unit-group popup",
                 "data-lane-index": laneIndex,
                 "data-unit-index": index,
+                events: {
+                    mouseenter: () => {
+                        // unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.laneLabelHoverBackgroundColor));
+                        unitBackground.setAttribute("fill", "#00ffff44");
+                    },
+                    mouseleave: () => {
+                        unitBackground.removeAttribute("fill");
+                    },
+                    click: () => {
+                    },
+                }
             });
-            SVG.makeSure(unitItemGroup, {
+            const unitBackground = SVG.makeSure(unitItemGroup, {
                 tag: "rect",
                 class: "lane-unit-popup-unit-background popup",
                 "data-lane-index": laneIndex,
@@ -11726,7 +11737,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 ry: 8,
                 width: width - 16 + 90,
                 height: 20,
-                fill: Theme.resolve(config_json_6.default.render.ruler.laneLabelBackgroundColor),
+                // fill: Theme.resolve(config.render.ruler.laneLabelBackgroundColor),
             });
             const unitLabel = SVG.makeSure(unitItemGroup, {
                 tag: "text",
@@ -11741,10 +11752,6 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 height: 20,
                 fill: Theme.resolve(config_json_6.default.render.ruler.foregroundColor),
                 "font-size": config_json_6.default.render.font.size.regular,
-                events: {
-                    click: () => {
-                    },
-                }
             });
             (0, exports.drawLeveledText)(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
             const unitValueLabel = SVG.makeSure(unitItemGroup, {
@@ -11761,10 +11768,6 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 fill: Theme.resolve(config_json_6.default.render.ruler.foregroundColor),
                 "font-size": config_json_6.default.render.font.size.regular,
                 "text-anchor": "end",
-                events: {
-                    click: () => {
-                    },
-                }
             });
             (0, exports.drawLeveledText)(unitValueLabel, ` = ${(0, exports.makeShortNumberLabel)(unit.value)} ${(_d = (_b = (_a = lane.unit) === null || _a === void 0 ? void 0 : _a.symbol) !== null && _b !== void 0 ? _b : Locale.resolve((_c = lane.unit) === null || _c === void 0 ? void 0 : _c.label)) !== null && _d !== void 0 ? _d : ""}`);
         }

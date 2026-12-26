@@ -1901,9 +1901,24 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                 class: "lane-unit-popup-unit-group popup",
                 "data-lane-index": laneIndex,
                 "data-unit-index": index,
+                events:
+                {
+                    mouseenter: () =>
+                    {
+                        // unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.laneLabelHoverBackgroundColor));
+                        unitBackground.setAttribute("fill", "#00ffff44");
+                    },
+                    mouseleave: () =>
+                    {
+                        unitBackground.removeAttribute("fill");
+                    },
+                    click: () =>
+                    {
+                    },
+                }
             }
         );
-        SVG.makeSure
+        const unitBackground = SVG.makeSure
         (
             unitItemGroup,
             {
@@ -1917,7 +1932,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                 ry: 8,
                 width: width - 16 +90,
                 height: 20,
-                fill: Theme.resolve(config.render.ruler.laneLabelBackgroundColor),
+                // fill: Theme.resolve(config.render.ruler.laneLabelBackgroundColor),
             }
         );
         const unitLabel = SVG.makeSure
@@ -1936,13 +1951,6 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                 height: 20,
                 fill: Theme.resolve(config.render.ruler.foregroundColor),
                 "font-size": config.render.font.size.regular,
-                events:
-                {
-                    click: () =>
-                    {
-                        
-                    },
-                }
             }
         );
         drawLeveledText(unitLabel, `${Model.makeConstantStandardTickUnit(unit)}`);
@@ -1963,13 +1971,6 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                 fill: Theme.resolve(config.render.ruler.foregroundColor),
                 "font-size": config.render.font.size.regular,
                 "text-anchor": "end",
-                events:
-                {
-                    click: () =>
-                    {
-                        
-                    },
-                }
             }
         );
         drawLeveledText(unitValueLabel, ` = ${makeShortNumberLabel(unit.value)} ${lane.unit?.symbol ?? Locale.resolve(lane.unit?.label) ?? ""}`);
