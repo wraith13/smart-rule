@@ -11714,13 +11714,14 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 class: "lane-unit-popup-unit-group popup",
                 "data-lane-index": laneIndex,
                 "data-unit-index": index,
+                fill: "transparent",
                 events: {
                     mouseenter: () => {
                         // unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.laneLabelHoverBackgroundColor));
                         unitBackground.setAttribute("fill", "#00ffff44");
                     },
                     mouseleave: () => {
-                        unitBackground.removeAttribute("fill");
+                        unitBackground.setAttribute("fill", "transparent");
                     },
                     click: () => {
                     },

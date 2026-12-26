@@ -1901,6 +1901,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                 class: "lane-unit-popup-unit-group popup",
                 "data-lane-index": laneIndex,
                 "data-unit-index": index,
+                fill: "transparent",
                 events:
                 {
                     mouseenter: () =>
@@ -1910,7 +1911,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                     },
                     mouseleave: () =>
                     {
-                        unitBackground.removeAttribute("fill");
+                        unitBackground.setAttribute("fill", "transparent");
                     },
                     click: () =>
                     {
