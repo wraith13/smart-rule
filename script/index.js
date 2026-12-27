@@ -853,6 +853,14 @@ define("resource/config", [], {
                 "light": "rgba(255, 255, 255, 0.75)",
                 "dark": "rgba(0, 0, 0, 0.75)"
             },
+            "popupBackgroundColor": {
+                "light": "rgba(255, 255, 255, 0.85)",
+                "dark": "rgba(0, 0, 0, 0.85)"
+            },
+            "hoverBackgroundColor": {
+                "light": "rgba(0, 255, 127, 0.40)",
+                "dark": "rgba(0, 255, 191, 0.40)"
+            },
             "primaryTickColor": "#DD0000",
             "elementaryTickColor": {
                 "light": "green",
@@ -11703,7 +11711,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             ry: 8,
             width: width - 16 + 90,
             height: 20 * unitlist.length,
-            fill: Theme.resolve(config_json_6.default.render.ruler.laneLabelBackgroundColor),
+            fill: Theme.resolve(config_json_6.default.render.ruler.popupBackgroundColor),
             events: {
                 click: () => Render.newPopup({ popupType: "lane-unit", child: null, laneIndex, }),
             }
@@ -11717,8 +11725,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 fill: "transparent",
                 events: {
                     mouseenter: () => {
-                        // unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.laneLabelHoverBackgroundColor));
-                        unitBackground.setAttribute("fill", "#00ffff44");
+                        unitBackground.setAttribute("fill", Theme.resolve(config_json_6.default.render.ruler.hoverBackgroundColor));
                     },
                     mouseleave: () => {
                         unitBackground.setAttribute("fill", "transparent");

@@ -2089,6 +2089,14 @@ declare module "script/json-eval-updater" {
                         light: string;
                         dark: string;
                     };
+                    popupBackgroundColor: {
+                        light: string;
+                        dark: string;
+                    };
+                    hoverBackgroundColor: {
+                        light: string;
+                        dark: string;
+                    };
                     primaryTickColor: string;
                     elementaryTickColor: {
                         light: string;

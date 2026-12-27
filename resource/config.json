@@ -188,6 +188,14 @@
                 "light": "rgba(255, 255, 255, 0.75)",
                 "dark": "rgba(0, 0, 0, 0.75)"
             },
+            "popupBackgroundColor": {
+                "light": "rgba(255, 255, 255, 0.85)",
+                "dark": "rgba(0, 0, 0, 0.85)"
+            },
+            "hoverBackgroundColor": {
+                "light": "rgba(0, 255, 127, 0.40)",
+                "dark": "rgba(0, 255, 191, 0.40)"
+            },
             "primaryTickColor": "#DD0000",
             "elementaryTickColor": {
                 "light": "green",

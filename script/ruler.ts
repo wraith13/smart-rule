@@ -1884,7 +1884,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
             ry: 8,
             width: width - 16 +90,
             height: 20 * unitlist.length,
-            fill: Theme.resolve(config.render.ruler.laneLabelBackgroundColor),
+            fill: Theme.resolve(config.render.ruler.popupBackgroundColor),
             events:
             {
                 click: () => Render.newPopup({ popupType: "lane-unit", child: null, laneIndex, }),
@@ -1906,8 +1906,7 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                 {
                     mouseenter: () =>
                     {
-                        // unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.laneLabelHoverBackgroundColor));
-                        unitBackground.setAttribute("fill", "#00ffff44");
+                        unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.hoverBackgroundColor));
                     },
                     mouseleave: () =>
                     {

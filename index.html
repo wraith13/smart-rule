@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Sun Dec 27 2026 05:12:39 GMT+0900 (日本標準時)
+    build at: Sun Dec 27 2026 17:15:45 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -692,8 +692,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Sun Dec 27 2026 05:12:39 GMT+0900 (日本標準時)",
-    tick: 1798315959141
+    at: "Sun Dec 27 2026 17:15:45 GMT+0900 (日本標準時)",
+    tick: 1798359345197
 };
 const evilCommonjsConfig = {
     "log": {
@@ -1907,6 +1907,14 @@ define("resource/config", [], {
             "laneLabelBackgroundColor": {
                 "light": "rgba(255, 255, 255, 0.75)",
                 "dark": "rgba(0, 0, 0, 0.75)"
+            },
+            "popupBackgroundColor": {
+                "light": "rgba(255, 255, 255, 0.85)",
+                "dark": "rgba(0, 0, 0, 0.85)"
+            },
+            "hoverBackgroundColor": {
+                "light": "rgba(0, 255, 127, 0.40)",
+                "dark": "rgba(0, 255, 191, 0.40)"
             },
             "primaryTickColor": "#DD0000",
             "elementaryTickColor": {
@@ -12758,7 +12766,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
             ry: 8,
             width: width - 16 + 90,
             height: 20 * unitlist.length,
-            fill: Theme.resolve(config_json_6.default.render.ruler.laneLabelBackgroundColor),
+            fill: Theme.resolve(config_json_6.default.render.ruler.popupBackgroundColor),
             events: {
                 click: () => Render.newPopup({ popupType: "lane-unit", child: null, laneIndex, }),
             }
@@ -12772,8 +12780,7 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                 fill: "transparent",
                 events: {
                     mouseenter: () => {
-                        // unitBackground.setAttribute("fill", Theme.resolve(config.render.ruler.laneLabelHoverBackgroundColor));
-                        unitBackground.setAttribute("fill", "#00ffff44");
+                        unitBackground.setAttribute("fill", Theme.resolve(config_json_6.default.render.ruler.hoverBackgroundColor));
                     },
                     mouseleave: () => {
                         unitBackground.setAttribute("fill", "transparent");
