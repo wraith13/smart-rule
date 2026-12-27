@@ -3573,6 +3573,18 @@ export const addConstantLane = (slide: Type.SlideUnit, constantTableKey: Constan
         slide.lanes.push(lane);
     }
 };
+export const updateConstantLaneUnit = (lane: Type.Lane, unit: { symbol: string; label: Type.MultiLanguageText; }, unitValue: number) =>
+{
+    switch(lane.type)
+    {
+    case "constant":
+        lane.unit = unit;
+        lane.unitValue = unitValue;
+        break;
+    default:
+        throw new Error(`🦋 FIXME: Model.updateConstantLaneUnit: lane is not a constant lane`);
+    }
+};
 const getLaneName = (laneSeed: Type.LaneBase): Type.MultiLanguageText | null =>
 {
     if (undefined !== laneSeed.name && null !== laneSeed.name)

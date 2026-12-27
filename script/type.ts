@@ -68,6 +68,7 @@ export interface LaneBase // 🔥 後で evil-type.ts ベースに！
     table?: string;
     digit?: string;
     unit?: { symbol: string; label: MultiLanguageText; };
+    unitValue?: number;
 }
 export interface Lane extends Omit<LaneBase, "name"> // 🔥 後で evil-type.ts ベースに！
 {
