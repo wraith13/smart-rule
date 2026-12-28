@@ -482,6 +482,7 @@ declare module "script/type" {
             symbol: string;
             label: MultiLanguageText;
         };
+        unitValue?: number;
     }
     export interface Lane extends Omit<LaneBase, "name"> {
         name: MultiLanguageText | null;
@@ -1737,6 +1738,10 @@ declare module "script/model" {
     export const addLane: (lane: Type.Lane) => void;
     export const addDigitLane: (slide: Type.SlideUnit, digitTableKey: DigitTableKey) => void;
     export const addConstantLane: (slide: Type.SlideUnit, constantTableKey: ConstantTableKey) => void;
+    export const updateConstantLaneUnit: (lane: Type.Lane, unit: {
+        symbol: string;
+        label: Type.MultiLanguageText;
+    }, unitValue: number) => void;
     export const makeLaneName: (lane: Type.Lane) => string;
     export const makeLane: (laneSeed: Type.LaneBase) => Type.Lane;
     export const removeLane: (index: number) => void;

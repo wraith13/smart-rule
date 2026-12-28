@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Sun Dec 27 2026 17:15:45 GMT+0900 (日本標準時)
+    build at: Mon Dec 28 2026 04:29:44 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/smart-rule/
 -->
 <!-- license:
@@ -692,8 +692,8 @@ button:focus
 <div id="toast-panel"></div>
 <script type="text/javascript">
 const build = {
-    at: "Sun Dec 27 2026 17:15:45 GMT+0900 (日本標準時)",
-    tick: 1798359345197
+    at: "Mon Dec 28 2026 04:29:44 GMT+0900 (日本標準時)",
+    tick: 1798399784336
 };
 const evilCommonjsConfig = {
     "log": {
@@ -7993,7 +7993,7 @@ define("resource/constant/history", [], {
 define("script/model", ["require", "exports", "script/locale", "script/calculation", "script/type", "script/url", "script/settings", "script/theme", "script/comparer", "resource/config", "resource/digit/$si", "resource/digit/en", "resource/digit/ja", "resource/angle/sin", "resource/angle/cos", "resource/angle/tan", "resource/angle/sec", "resource/angle/csc", "resource/angle/cot", "resource/constant/size", "resource/constant/area", "resource/constant/volume", "resource/constant/mass", "resource/constant/time", "resource/constant/speed", "resource/constant/energy", "resource/constant/temperature", "resource/constant/counting", "resource/constant/sound-frequency", "resource/constant/emw-wavelength", "resource/constant/emw-frequency", "resource/constant/emw-energy", "resource/constant/history"], function (require, exports, Locale, Calculation, Type, Url, Settings, Theme, Comparer, config_json_3, _si_json_1, en_json_2, ja_json_2, sin_json_1, cos_json_1, tan_json_1, sec_json_1, csc_json_1, cot_json_1, size_json_1, area_json_1, volume_json_1, mass_json_1, time_json_1, speed_json_1, energy_json_1, temperature_json_1, counting_json_1, sound_frequency_json_1, emw_wavelength_json_1, emw_frequency_json_1, emw_energy_json_1, history_json_1) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.initialize = exports.hasDataArea = exports.getLaneContext = exports.getCursorValues = exports.getCursorValue = exports.getCursorPosition = exports.makeSure = exports.removeLane = exports.makeLane = exports.makeLaneName = exports.addConstantLane = exports.addDigitLane = exports.addLane = exports.getSlideFromLane = exports.getLane = exports.getLastSlideAndLastLane = exports.getSlideAndLane = exports.makeSureSlide = exports.makeSlide = exports.getLaneIndex = exports.getSlideIndexFromLane = exports.getSlideIndex = exports.isRootSlide = exports.getRootSlideAndRootLane = exports.getRootSlide = exports.isPrimaryLane = exports.isRootLane = exports.getRootLane = exports.makeRootLane = exports.designTicks = exports.complementMinMaxArea = exports.getBottomTick = exports.getTopTick = exports.designOscillatingTicks = exports.designPeriodicTicks = exports.getUnitList = exports.designConstantTicks = exports.makeConstantStandardTickUnit = exports.designConstantTickType = exports.designConstantTickColor = exports.designConstantAreas = exports.makeAreaSpanLabel = exports.formatUniverseEpochDurationForHuman = exports.numberToLocaleString = exports.getLocaleDigitTable = exports.designDigitTicks = exports.makeDigitLabel = exports.designPrimeDecompositionTicks = exports.factorsToString = exports.designPrimeNumbersTicks = exports.designCurvedTicks = exports.designLinearTicks = exports.designLogarithmicTicks = exports.mergeTick = exports.addConstTicks = exports.designAngleTicks360 = exports.designAngleTicks90 = exports.designAngleTicks30 = exports.getMajorRateFromAngle = exports.getMajorRateCore = exports.designAngleTicks10 = exports.designAngleTicksInverted10 = exports.designAngleTicksRegular10 = exports.makeTick = exports.getDigitIndexFromWidth = exports.designCurvedTicks10 = exports.designLinearTicks10 = exports.designLogarithmicTicks10 = exports.designTickType = exports.getLongTickSpaceWidth = exports.makePositionTickWindowFromPositionAndWidth = exports.makePositionTickWindowFromWindow = exports.ValueTickWindowToPositionTickWindow = exports.PositionTickWindowToValueTickWindow = exports.getSnapReferenceLaneIndex = exports.getConvenientWidth = exports.getWidth = exports.getPositionAt = exports.getSlideOffset = exports.getAnchorSlideAndLane = exports.getRawViewPositionAt = exports.logPositionToLinearPosition = exports.linearPositionToLogPosition = exports.getLinearPositionAt = exports.getValueAt = exports.getRawValueAt = exports.angleToQuarter = exports.getPrimaryPositionAt = exports.getPrimaryValueAt = exports.getDenseLabel = exports.applySymbols = exports.applySymbolsForString = exports.applyOrSymbol = exports.getOrSymbol = exports.applyRangeSymbol = exports.getRangeSymbol = exports.applyApproximateSymbol = exports.makeApproximateLabel = exports.getApproximateSymbol = exports.applyApproximateInfinitySmallAsZero = exports.getApproximateInfinitySmallAsZero = exports.getMaxValue = exports.getMinValue = exports.getWidthValueRatioFromAngleTicks = exports.getAngleTick = exports.getAngleTable = exports.getPrimaryTick = exports.getSlidePositionAt = exports.isDiscreteLane = exports.isOscillatingLane = exports.isPeriodicLane = exports.getPrimaryPeriod = exports.getPrimaryPeriod360 = exports.getSlidePosition = exports.isInvertedSlide = exports.isInvertedLane = exports.getAllLanes = exports.getAllLaneCount = exports.RootLaneIndex = exports.RootSlideIndex = exports.ticksCache = exports.addCursor = exports.data = exports.getConstantTable = exports.constant = exports.getDigitTable = exports.digit = void 0;
+    exports.initialize = exports.hasDataArea = exports.getLaneContext = exports.getCursorValues = exports.getCursorValue = exports.getCursorPosition = exports.makeSure = exports.removeLane = exports.makeLane = exports.makeLaneName = exports.updateConstantLaneUnit = exports.addConstantLane = exports.addDigitLane = exports.addLane = exports.getSlideFromLane = exports.getLane = exports.getLastSlideAndLastLane = exports.getSlideAndLane = exports.makeSureSlide = exports.makeSlide = exports.getLaneIndex = exports.getSlideIndexFromLane = exports.getSlideIndex = exports.isRootSlide = exports.getRootSlideAndRootLane = exports.getRootSlide = exports.isPrimaryLane = exports.isRootLane = exports.getRootLane = exports.makeRootLane = exports.designTicks = exports.complementMinMaxArea = exports.getBottomTick = exports.getTopTick = exports.designOscillatingTicks = exports.designPeriodicTicks = exports.getUnitList = exports.designConstantTicks = exports.makeConstantStandardTickUnit = exports.designConstantTickType = exports.designConstantTickColor = exports.designConstantAreas = exports.makeAreaSpanLabel = exports.formatUniverseEpochDurationForHuman = exports.numberToLocaleString = exports.getLocaleDigitTable = exports.designDigitTicks = exports.makeDigitLabel = exports.designPrimeDecompositionTicks = exports.factorsToString = exports.designPrimeNumbersTicks = exports.designCurvedTicks = exports.designLinearTicks = exports.designLogarithmicTicks = exports.mergeTick = exports.addConstTicks = exports.designAngleTicks360 = exports.designAngleTicks90 = exports.designAngleTicks30 = exports.getMajorRateFromAngle = exports.getMajorRateCore = exports.designAngleTicks10 = exports.designAngleTicksInverted10 = exports.designAngleTicksRegular10 = exports.makeTick = exports.getDigitIndexFromWidth = exports.designCurvedTicks10 = exports.designLinearTicks10 = exports.designLogarithmicTicks10 = exports.designTickType = exports.getLongTickSpaceWidth = exports.makePositionTickWindowFromPositionAndWidth = exports.makePositionTickWindowFromWindow = exports.ValueTickWindowToPositionTickWindow = exports.PositionTickWindowToValueTickWindow = exports.getSnapReferenceLaneIndex = exports.getConvenientWidth = exports.getWidth = exports.getPositionAt = exports.getSlideOffset = exports.getAnchorSlideAndLane = exports.getRawViewPositionAt = exports.logPositionToLinearPosition = exports.linearPositionToLogPosition = exports.getLinearPositionAt = exports.getValueAt = exports.getRawValueAt = exports.angleToQuarter = exports.getPrimaryPositionAt = exports.getPrimaryValueAt = exports.getDenseLabel = exports.applySymbols = exports.applySymbolsForString = exports.applyOrSymbol = exports.getOrSymbol = exports.applyRangeSymbol = exports.getRangeSymbol = exports.applyApproximateSymbol = exports.makeApproximateLabel = exports.getApproximateSymbol = exports.applyApproximateInfinitySmallAsZero = exports.getApproximateInfinitySmallAsZero = exports.getMaxValue = exports.getMinValue = exports.getWidthValueRatioFromAngleTicks = exports.getAngleTick = exports.getAngleTable = exports.getPrimaryTick = exports.getSlidePositionAt = exports.isDiscreteLane = exports.isOscillatingLane = exports.isPeriodicLane = exports.getPrimaryPeriod = exports.getPrimaryPeriod360 = exports.getSlidePosition = exports.isInvertedSlide = exports.isInvertedLane = exports.getAllLanes = exports.getAllLaneCount = exports.RootLaneIndex = exports.RootSlideIndex = exports.ticksCache = exports.addCursor = exports.data = exports.getConstantTable = exports.constant = exports.getDigitTable = exports.digit = void 0;
     Locale = __importStar(Locale);
     Calculation = __importStar(Calculation);
     Type = __importStar(Type);
@@ -10335,7 +10335,7 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
     };
     exports.makeAreaSpanLabel = makeAreaSpanLabel;
     const designConstantAreas = (slide, view, lane, tickWindow, constantTable, area) => {
-        var _a, _b, _c, _d, _e, _f, _g;
+        var _a, _b, _c, _d;
         const { topValue, bottomValue } = tickWindow;
         const result = [];
         const isInverted = (0, exports.isInvertedLane)(lane);
@@ -10343,23 +10343,24 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         const bottomNumberValue = Type.getExValueNumber(bottomValue);
         const lowwerBoundValue = Math.min(topNumberValue, bottomNumberValue);
         const upperBoundValue = Math.max(topNumberValue, bottomNumberValue);
-        const lowerBound = (_a = area.lowerBound) !== null && _a !== void 0 ? _a : Calculation.MIN_VALUE;
-        const upperBound = (_b = area.upperBound) !== null && _b !== void 0 ? _b : Calculation.MAX_VALUE;
+        const unitValue = (_a = lane.unitValue) !== null && _a !== void 0 ? _a : 1;
+        const lowerBound = null !== area.lowerBound ? area.lowerBound / unitValue : Calculation.MIN_VALUE;
+        const upperBound = null !== area.upperBound ? area.upperBound / unitValue : Calculation.MAX_VALUE;
         const threshold = config_json_3.default.render.ruler.tickDensityThreshold_5;
         const width = (0, exports.getWidth)(slide, lane, lowerBound, upperBound, view, isInverted);
         const isGreatPressed = (null === area.lowerBound || null === area.upperBound) && view.viewScaleExponent <= -1;
         if ((lowwerBoundValue <= upperBound && lowerBound <= upperBoundValue) || (lowerBound <= upperBoundValue && lowwerBoundValue <= upperBound)) {
-            const detailsCount = ((_c = area.details) !== null && _c !== void 0 ? _c : []).length;
+            const detailsCount = ((_b = area.details) !== null && _b !== void 0 ? _b : []).length;
             const details = 0 < detailsCount && threshold * Math.max(5, detailsCount * 1.25) <= width ?
-                ((_d = area.details) !== null && _d !== void 0 ? _d : []).map(detail => (0, exports.designConstantAreas)(slide, view, lane, tickWindow, constantTable, detail)).reduce((a, b) => a.concat(b), []) :
+                ((_c = area.details) !== null && _c !== void 0 ? _c : []).map(detail => (0, exports.designConstantAreas)(slide, view, lane, tickWindow, constantTable, detail)).reduce((a, b) => a.concat(b), []) :
                 undefined;
             result.push({
-                lowerBound: (_e = area.lowerBound) !== null && _e !== void 0 ? _e : undefined,
-                upperBound: (_f = area.upperBound) !== null && _f !== void 0 ? _f : undefined,
+                lowerBound: null !== area.lowerBound ? area.lowerBound / unitValue : undefined,
+                upperBound: null !== area.upperBound ? area.upperBound / unitValue : undefined,
                 fill: area.fill,
                 overlay: area.overlay,
                 label: (threshold <= width * 1.5 || isGreatPressed) ? (0, exports.applySymbols)(area.label) : undefined,
-                subLabel: (threshold <= width * (undefined === details ? 0.25 : 0.075) || isGreatPressed) ? ((_g = (0, exports.applySymbols)(area.subLabel)) !== null && _g !== void 0 ? _g : (0, exports.makeAreaSpanLabel)(constantTable, area)) : undefined,
+                subLabel: (threshold <= width * (undefined === details ? 0.25 : 0.075) || isGreatPressed) ? ((_d = (0, exports.applySymbols)(area.subLabel)) !== null && _d !== void 0 ? _d : (0, exports.makeAreaSpanLabel)(constantTable, area)) : undefined,
                 color: Theme.resolve(area.color),
                 details,
             });
@@ -10430,22 +10431,23 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
     };
     exports.makeConstantStandardTickUnit = makeConstantStandardTickUnit;
     const designConstantTicks = (slide, view, lane, tickWindow) => {
-        var _a, _b, _c;
+        var _a, _b, _c, _d;
         const { topValue, bottomValue } = tickWindow;
         const ticks = [];
         const areas = [];
         // const isInverted = isInvertedLane(lane);
         const topNumberValue = Type.getExValueNumber(topValue);
         const bottomNumberValue = Type.getExValueNumber(bottomValue);
-        const lowwerBoundValue = Math.min(topNumberValue, bottomNumberValue);
-        const upperBoundValue = Math.max(topNumberValue, bottomNumberValue);
+        const unitValue = (_a = lane.unitValue) !== null && _a !== void 0 ? _a : 1;
+        const lowwerBoundValue = Math.min(topNumberValue, bottomNumberValue) * unitValue;
+        const upperBoundValue = Math.max(topNumberValue, bottomNumberValue) * unitValue;
         if (undefined !== lane.table) {
             const table = (0, exports.getConstantTable)(lane.table);
             if (null !== table) {
-                const unit = (_a = table.unit) === null || _a === void 0 ? void 0 : _a.symbol;
+                const unit = (_b = table.unit) === null || _b === void 0 ? void 0 : _b.symbol;
                 ticks.push({
-                    value: 1,
-                    unit: (0, exports.makeConstantStandardTickUnit)(table.unit),
+                    value: unitValue,
+                    unit: (0, exports.makeConstantStandardTickUnit)(lane.unit),
                     type: "long",
                     color: Theme.resolve(config_json_3.default.model.constantTable.standardNumberColor),
                 });
@@ -10453,10 +10455,11 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                     .filter(i => lowwerBoundValue <= i.value && i.value <= upperBoundValue)
                     .sort(Comparer.make([i => { var _a; return (_a = i.priority) !== null && _a !== void 0 ? _a : 0; },]));
                 for (const i of sourceTicks) {
-                    const type = (0, exports.designConstantTickType)(slide, lane, view, ticks, i.value);
+                    const value = i.value / unitValue;
+                    const type = (0, exports.designConstantTickType)(slide, lane, view, ticks, value);
                     if ("none" !== type) {
                         ticks.push({
-                            value: i.value,
+                            value,
                             label: i.label,
                             unit,
                             type,
@@ -10469,11 +10472,11 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
                 }
             }
             else {
-                console.warn(`🦋 Model.designConstantTicks: constant table not found for lane: ${(_b = lane.name) !== null && _b !== void 0 ? _b : "unnamed"}, table key: ${lane.table}`);
+                console.warn(`🦋 Model.designConstantTicks: constant table not found for lane: ${(_c = lane.name) !== null && _c !== void 0 ? _c : "unnamed"}, table key: ${lane.table}`);
             }
         }
         else {
-            console.warn(`🦋 Model.designConstantTicks: lane table is null for constant lane: ${(_c = lane.name) !== null && _c !== void 0 ? _c : "unnamed"}`);
+            console.warn(`🦋 Model.designConstantTicks: lane table is null for constant lane: ${(_d = lane.name) !== null && _d !== void 0 ? _d : "unnamed"}`);
         }
         const result = {
             ticks,
@@ -11041,6 +11044,17 @@ define("script/model", ["require", "exports", "script/locale", "script/calculati
         }
     };
     exports.addConstantLane = addConstantLane;
+    const updateConstantLaneUnit = (lane, unit, unitValue) => {
+        switch (lane.type) {
+            case "constant":
+                lane.unit = unit;
+                lane.unitValue = unitValue;
+                break;
+            default:
+                throw new Error(`🦋 FIXME: Model.updateConstantLaneUnit: lane is not a constant lane`);
+        }
+    };
+    exports.updateConstantLaneUnit = updateConstantLaneUnit;
     const getLaneName = (laneSeed) => {
         if (undefined !== laneSeed.name && null !== laneSeed.name) {
             return laneSeed.name;
@@ -12786,6 +12800,8 @@ define("script/ruler", ["require", "exports", "script/locale", "script/type", "s
                         unitBackground.setAttribute("fill", "transparent");
                     },
                     click: () => {
+                        Model.updateConstantLaneUnit(lane, unit, unit.value);
+                        Render.markDirty(`LANE:${laneIndex}`);
                     },
                 }
             });

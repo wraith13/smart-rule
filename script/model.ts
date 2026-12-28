@@ -2756,8 +2756,9 @@ export const designConstantAreas = (slide: Type.SlideUnit, view: Type.View, lane
     const bottomNumberValue = Type.getExValueNumber(bottomValue);
     const lowwerBoundValue = Math.min(topNumberValue, bottomNumberValue);
     const upperBoundValue = Math.max(topNumberValue, bottomNumberValue);
-    const lowerBound = area.lowerBound ?? Calculation.MIN_VALUE;
-    const upperBound = area.upperBound ?? Calculation.MAX_VALUE;
+    const unitValue = lane.unitValue ?? 1;
+    const lowerBound = null !== area.lowerBound ? area.lowerBound /unitValue: Calculation.MIN_VALUE;
+    const upperBound = null !== area.upperBound ? area.upperBound /unitValue: Calculation.MAX_VALUE;
     const threshold = config.render.ruler.tickDensityThreshold_5;
     const width = getWidth(slide, lane, lowerBound, upperBound, view, isInverted);
     const isGreatPressed = (null === area.lowerBound || null === area.upperBound) && view.viewScaleExponent <= -1;
@@ -2769,8 +2770,8 @@ export const designConstantAreas = (slide: Type.SlideUnit, view: Type.View, lane
             undefined;
         result.push
         ({
-            lowerBound: area.lowerBound ?? undefined,
-            upperBound: area.upperBound ?? undefined,
+            lowerBound: null !== area.lowerBound ? area.lowerBound /unitValue: undefined,
+            upperBound: null !== area.upperBound ? area.upperBound /unitValue: undefined,
             fill: area.fill,
             overlay: area.overlay,
             label: (threshold <= width *1.5 || isGreatPressed) ? applySymbols(area.label): undefined,
@@ -2860,8 +2861,9 @@ export const designConstantTicks = (slide: Type.SlideUnit, view: Type.View, lane
     // const isInverted = isInvertedLane(lane);
     const topNumberValue = Type.getExValueNumber(topValue);
     const bottomNumberValue = Type.getExValueNumber(bottomValue);
-    const lowwerBoundValue = Math.min(topNumberValue, bottomNumberValue);
-    const upperBoundValue = Math.max(topNumberValue, bottomNumberValue);
+    const unitValue = lane.unitValue ?? 1;
+    const lowwerBoundValue = Math.min(topNumberValue, bottomNumberValue) *unitValue;
+    const upperBoundValue = Math.max(topNumberValue, bottomNumberValue) *unitValue;
     if (undefined !== lane.table)
     {
         const table = getConstantTable(lane.table as ConstantTableKey);
@@ -2870,8 +2872,8 @@ export const designConstantTicks = (slide: Type.SlideUnit, view: Type.View, lane
             const unit = table.unit?.symbol;
             ticks.push
             ({
-                value: 1,
-                unit: makeConstantStandardTickUnit(table.unit),
+                value: unitValue,
+                unit: makeConstantStandardTickUnit(lane.unit),
                 type: "long",
                 color: Theme.resolve(config.model.constantTable.standardNumberColor),
             });
@@ -2880,12 +2882,13 @@ export const designConstantTicks = (slide: Type.SlideUnit, view: Type.View, lane
                 .sort(Comparer.make([ i => i.priority ?? 0, ]));
             for(const i of sourceTicks)
             {
-                const type = designConstantTickType(slide, lane, view, ticks, i.value);
+                const value = i.value /unitValue;
+                const type = designConstantTickType(slide, lane, view, ticks, value);
                 if ("none" !== type)
                 {
                     ticks.push
                     ({
-                        value: i.value,
+                        value,
                         label: i.label,
                         unit,
                         type,

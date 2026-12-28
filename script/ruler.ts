@@ -1914,6 +1914,8 @@ export const drawLaneUnitPopup = (_view: Type.View, popup: Type.LaneUnitPopup): 
                     },
                     click: () =>
                     {
+                        Model.updateConstantLaneUnit(lane, unit, unit.value);
+                        Render.markDirty(`LANE:${laneIndex}`);
                     },
                 }
             }
